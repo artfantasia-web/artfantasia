@@ -3,6 +3,7 @@ import React, { useEffect, useId, useMemo, useRef } from 'react';
 interface YTPlayerInstance {
   unloadModule?: (moduleName: string) => void;
   setOption?: (moduleName: string, option: string, value: unknown) => void;
+  getDuration?: () => number;
   destroy?: () => void;
 }
 
@@ -10,10 +11,15 @@ interface YTNamespace {
   Player: new (
     element: string | HTMLElement,
     options: {
+      videoId?: string;
+      width?: number | string;
+      height?: number | string;
+      playerVars?: Record<string, string | number>;
       events?: {
         onReady?: (event: { target: YTPlayerInstance }) => void;
         onApiChange?: (event: { target: YTPlayerInstance }) => void;
         onStateChange?: (event: { target: YTPlayerInstance; data: number }) => void;
+        onError?: (event: { target: YTPlayerInstance; data: number }) => void;
       };
     }
   ) => YTPlayerInstance;
@@ -107,24 +113,177 @@ function disablePlayerCaptions(player: YTPlayerInstance | null | undefined, ifra
   sendDisableCaptionsPostMessage(iframe);
 }
 
+export function formatDurationMMSS(totalSeconds: number): string | null {
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return null;
+  const rounded = Math.round(totalSeconds);
+  const mins = Math.floor(rounded / 60);
+  const secs = rounded % 60;
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+const durationCache = new Map<string, string>();
+const durationInFlight = new Map<string, Promise<string | null>>();
+
+/**
+ * Queries YouTube's IFrame Player API offscreen (without playing) to obtain the exact MM:SS duration
+ * of a YouTube video (including unlisted videos) and caches the result.
+ */
+export function fetchYouTubeDuration(videoId: string): Promise<string | null> {
+  const safeId = videoId.replace(/[^A-Za-z0-9_-]/g, '');
+  if (!safeId || typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve(null);
+  }
+
+  const memCached = durationCache.get(safeId);
+  if (memCached) return Promise.resolve(memCached);
+
+  try {
+    const stored = window.sessionStorage.getItem(`yt_dur_${safeId}`);
+    if (stored) {
+      durationCache.set(safeId, stored);
+      return Promise.resolve(stored);
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  const existingPromise = durationInFlight.get(safeId);
+  if (existingPromise) return existingPromise;
+
+  const promise = loadYouTubeIframeApi().then((YT) => {
+    if (!YT || !document.body) return null;
+
+    return new Promise<string | null>((resolve) => {
+      const host = document.createElement('div');
+      host.setAttribute('aria-hidden', 'true');
+      host.style.position = 'fixed';
+      host.style.left = '-9999px';
+      host.style.top = '-9999px';
+      host.style.width = '1px';
+      host.style.height = '1px';
+      host.style.opacity = '0';
+      host.style.pointerEvents = 'none';
+      const mountNode = document.createElement('div');
+      host.appendChild(mountNode);
+      document.body.appendChild(host);
+
+      let settled = false;
+      let player: YTPlayerInstance | null = null;
+      let retryTimer: number | null = null;
+
+      const finish = (formatted: string | null) => {
+        if (settled) return;
+        settled = true;
+        if (retryTimer !== null) window.clearTimeout(retryTimer);
+        window.clearTimeout(timeoutId);
+        if (formatted) {
+          durationCache.set(safeId, formatted);
+          try {
+            window.sessionStorage.setItem(`yt_dur_${safeId}`, formatted);
+          } catch {
+            // ignore
+          }
+        }
+        try {
+          player?.destroy?.();
+        } catch {
+          // ignore
+        }
+        host.remove();
+        resolve(formatted);
+      };
+
+      const timeoutId = window.setTimeout(() => finish(null), 10000);
+
+      try {
+        player = new YT.Player(mountNode, {
+          videoId: safeId,
+          width: 1,
+          height: 1,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            rel: 0,
+            enablejsapi: 1,
+            ...(window.location.origin && window.location.origin !== 'null'
+              ? { origin: window.location.origin }
+              : {}),
+          },
+          events: {
+            onReady: (event) => {
+              const readDuration = () => {
+                const sec = event.target.getDuration?.() ?? 0;
+                const formatted = formatDurationMMSS(sec);
+                if (formatted) {
+                  finish(formatted);
+                  return true;
+                }
+                return false;
+              };
+              if (!readDuration()) {
+                retryTimer = window.setTimeout(() => {
+                  if (!readDuration()) finish(null);
+                }, 500);
+              }
+            },
+            onError: () => finish(null),
+          },
+        });
+      } catch {
+        finish(null);
+      }
+    });
+  }).finally(() => {
+    durationInFlight.delete(safeId);
+  });
+
+  durationInFlight.set(safeId, promise);
+  return promise;
+}
+
 /**
  * Attaches YouTube IFrame API listeners to an existing YouTube iframe so auto-captions are turned off
  * on load and initial playback start without preventing the viewer from toggling CC manually later.
  */
-export function attachYoutubeDisableCaptions(iframe: HTMLIFrameElement): () => void {
+export function attachYoutubeDisableCaptions(
+  iframe: HTMLIFrameElement,
+  onDurationDetected?: (formatted: string) => void
+): () => void {
   let disposed = false;
   let player: YTPlayerInstance | null = null;
   let handledInitialPlay = false;
   let apiChangeDisableCount = 0;
+  let durationReported = false;
   const timers: number[] = [];
+
+  const reportDuration = (target?: YTPlayerInstance | null) => {
+    if (durationReported || !onDurationDetected) return;
+    try {
+      const sec = (target ?? player)?.getDuration?.() ?? 0;
+      const formatted = formatDurationMMSS(sec);
+      if (formatted) {
+        durationReported = true;
+        onDurationDetected(formatted);
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   const schedulePass = (target?: YTPlayerInstance | null) => {
     disablePlayerCaptions(target ?? player, iframe);
+    reportDuration(target);
     const t1 = window.setTimeout(() => {
-      if (!disposed) disablePlayerCaptions(target ?? player, iframe);
+      if (!disposed) {
+        disablePlayerCaptions(target ?? player, iframe);
+        reportDuration(target);
+      }
     }, 450);
     const t2 = window.setTimeout(() => {
-      if (!disposed) disablePlayerCaptions(target ?? player, iframe);
+      if (!disposed) {
+        disablePlayerCaptions(target ?? player, iframe);
+        reportDuration(target);
+      }
     }, 1200);
     timers.push(t1, t2);
   };
@@ -183,6 +342,7 @@ interface YouTubeEmbedProps {
   autoplay?: boolean;
   nocookie?: boolean;
   className?: string;
+  onDurationDetected?: (formatted: string) => void;
 }
 
 export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
@@ -191,8 +351,11 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
   autoplay = false,
   nocookie = false,
   className = 'w-full h-full border-0',
+  onDurationDetected,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const onDurationRef = useRef(onDurationDetected);
+  onDurationRef.current = onDurationDetected;
   const reactId = useId();
   const iframeId = `yt-player-${reactId.replace(/[^A-Za-z0-9_-]/g, '')}`;
 
@@ -218,7 +381,9 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
   useEffect(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
-    return attachYoutubeDisableCaptions(iframe);
+    return attachYoutubeDisableCaptions(iframe, (formatted) => {
+      onDurationRef.current?.(formatted);
+    });
   }, [embedUrl]);
 
   return (

@@ -3,7 +3,7 @@ import { VIDEO_PROJECTS } from '../data/content';
 import { VideoProject, VideoCategory } from '../types';
 import { Play, Pause, Volume2, VolumeX, Maximize, X, Award, Clock, CheckCircle2, ArrowUpRight, Youtube, Lock, Sparkles, Film, Tv, Clapperboard, Bot, Share2, Check } from 'lucide-react';
 import { StandardSectionHeader } from './StandardSectionHeader';
-import { YouTubeEmbed } from './YouTubeEmbed';
+import { YouTubeEmbed, fetchYouTubeDuration } from './YouTubeEmbed';
 import { useLanguage } from '../context/LanguageContext';
 
 interface VideoPortfolioProps {
@@ -117,6 +117,26 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
   const [selectedCategory, setSelectedCategory] = useState<VideoCategory>('all');
   const [activeProject, setActiveProject] = useState<VideoProject | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [dynamicDurations, setDynamicDurations] = useState<Record<string, string>>({});
+
+  // Auto-resolve exact running time from YouTube for any public/unlisted video card without a hardcoded duration
+  useEffect(() => {
+    let cancelled = false;
+    const targets = VIDEO_PROJECTS.filter((p) => !p.duration && p.youtubeId);
+    targets.forEach((project) => {
+      if (!project.youtubeId) return;
+      fetchYouTubeDuration(project.youtubeId).then((formatted) => {
+        if (!cancelled && formatted) {
+          setDynamicDurations((prev) =>
+            prev[project.id] === formatted ? prev : { ...prev, [project.id]: formatted }
+          );
+        }
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const getProjectThumbUrl = (project: VideoProject) => {
     if (project.thumbnailUrl) {
@@ -847,10 +867,10 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
                     </div>
                   ) : <div />}
 
-                  {project.duration && (
+                  {(project.duration || dynamicDurations[project.id]) && (
                     <div className="bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[11px] text-zinc-200 flex items-center gap-1">
                       <Clock className="w-3 h-3 text-zinc-300" />
-                      <span>{project.duration}</span>
+                      <span>{project.duration || dynamicDurations[project.id]}</span>
                     </div>
                   )}
                 </div>
@@ -966,6 +986,13 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
                     title={activeProject.title}
                     autoplay
                     nocookie
+                    onDurationDetected={(formatted) => {
+                      if (!activeProject.duration) {
+                        setDynamicDurations((prev) =>
+                          prev[activeProject.id] === formatted ? prev : { ...prev, [activeProject.id]: formatted }
+                        );
+                      }
+                    }}
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 bg-zinc-950 text-center relative overflow-hidden">
@@ -1001,12 +1028,12 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
                       <span className="text-amber-600 font-bold">{activeProject.client}</span>
                       <span>·</span>
                       <span>{activeProject.year}년 제작</span>
-                      {activeProject.duration && (
+                      {(activeProject.duration || dynamicDurations[activeProject.id]) && (
                         <>
                           <span>·</span>
                           <span className="flex items-center gap-1 text-zinc-600">
                             <Clock className="w-3 h-3 text-amber-500" />
-                            {activeProject.duration}
+                            {activeProject.duration || dynamicDurations[activeProject.id]}
                           </span>
                         </>
                       )}
