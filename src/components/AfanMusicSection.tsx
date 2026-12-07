@@ -21,6 +21,7 @@ import {
   Info 
 } from 'lucide-react';
 import { StandardSectionHeader } from './StandardSectionHeader';
+import { YouTubeEmbed } from './YouTubeEmbed';
 
 interface AfanMusicSectionProps {
   onOpenInquiry?: () => void;
@@ -1024,12 +1025,10 @@ export const AfanMusicSection: React.FC<AfanMusicSectionProps> = ({ onOpenInquir
               {/* Video Player Modal Content */}
               <div className="p-4 sm:p-6 space-y-6">
                 <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black shadow-lg">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${activeTrack.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  <YouTubeEmbed
+                    videoId={activeTrack.youtubeId}
                     title={activeTrack.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full border-0"
+                    autoplay
                   />
                 </div>
 

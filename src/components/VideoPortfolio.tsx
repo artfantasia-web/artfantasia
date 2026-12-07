@@ -3,6 +3,7 @@ import { VIDEO_PROJECTS } from '../data/content';
 import { VideoProject, VideoCategory } from '../types';
 import { Play, Pause, Volume2, VolumeX, Maximize, X, Award, Clock, CheckCircle2, ArrowUpRight, Youtube, Lock, Sparkles, Film, Tv, Clapperboard, Bot, Share2, Check } from 'lucide-react';
 import { StandardSectionHeader } from './StandardSectionHeader';
+import { YouTubeEmbed } from './YouTubeEmbed';
 import { useLanguage } from '../context/LanguageContext';
 
 interface VideoPortfolioProps {
@@ -117,93 +118,164 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
   const [activeProject, setActiveProject] = useState<VideoProject | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Deep-link direct screening modal opening via hash #video-${project.id} or #video-${artfantasiaPostId}
+  const getProjectThumbUrl = (project: VideoProject) => {
+    if (project.thumbnailUrl) {
+      return project.thumbnailUrl.startsWith('http')
+        ? project.thumbnailUrl
+        : `${window.location.origin}${project.thumbnailUrl.startsWith('/') ? '' : '/'}${project.thumbnailUrl}`;
+    }
+    if (project.youtubeId) {
+      return `https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`;
+    }
+    return `${window.location.origin}/og-video.jpg`;
+  };
+
+  const applyProjectMetaTags = (project: VideoProject) => {
+    const shareUrl = `${window.location.origin}/video/${encodeURIComponent(project.id)}`;
+    const thumb = getProjectThumbUrl(project);
+    const desc = `${project.client}${project.year ? ` (${project.year})` : ''} · ${project.description}`;
+
+    document.title = `${project.title} - ${project.client}`;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:site_name"]', project.client);
+    setMeta('meta[property="og:title"]', project.title);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[property="og:url"]', shareUrl);
+    setMeta('meta[property="og:image"]', thumb);
+    setMeta('meta[property="og:image:secure_url"]', thumb);
+    setMeta('meta[property="og:image:alt"]', project.title);
+    setMeta('meta[name="twitter:title"]', project.title);
+    setMeta('meta[name="twitter:description"]', desc);
+    setMeta('meta[name="twitter:image"]', thumb);
+    setMeta('meta[name="twitter:url"]', shareUrl);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', shareUrl);
+  };
+
+  const restoreVideoSectionMetaTags = () => {
+    const defaultTitle = '영상제작 | 아트판타지아 - 기업홍보영상 · TV CF 광고 · AI영상제작 포트폴리오';
+    const defaultDesc =
+      '삼성전자, 현대자동차, 중앙정부 부처 등 50여 곳이 신뢰하는 하이엔드 영상제작. 기업홍보영상, 브랜드 필름, TV CF 광고, 유튜브 브랜디드 영상, AI 영상제작 공식 포트폴리오.';
+    const defaultUrl = 'https://artfantasia.co.kr/video';
+    const defaultThumb = 'https://artfantasia.co.kr/og-video.jpg';
+
+    document.title = defaultTitle;
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', defaultDesc);
+    setMeta('meta[property="og:site_name"]', '아트판타지아 | ArtFantasia');
+    setMeta('meta[property="og:title"]', defaultTitle);
+    setMeta('meta[property="og:description"]', defaultDesc);
+    setMeta('meta[property="og:url"]', defaultUrl);
+    setMeta('meta[property="og:image"]', defaultThumb);
+    setMeta('meta[property="og:image:secure_url"]', defaultThumb);
+    setMeta('meta[name="twitter:title"]', defaultTitle);
+    setMeta('meta[name="twitter:description"]', defaultDesc);
+    setMeta('meta[name="twitter:image"]', defaultThumb);
+    setMeta('meta[name="twitter:url"]', defaultUrl);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', defaultUrl);
+  };
+
+  // Deep-link direct screening modal opening via /video/:id or legacy hash #video-:id
   useEffect(() => {
-    const handleHashCheck = () => {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#video-')) {
-        const targetId = hash.replace(/^#video-/, '').trim();
+    const syncProjectFromUrl = () => {
+      const pathMatch = window.location.pathname.match(/^\/video\/([^/]+)\/?$/i);
+      const hashMatch = window.location.hash.match(/^#\/?video-(.+)$/i);
+      const rawTargetId = pathMatch?.[1] || hashMatch?.[1] || null;
+
+      if (rawTargetId) {
+        let targetId = rawTargetId.trim();
+        try {
+          targetId = decodeURIComponent(targetId);
+        } catch {
+          // keep raw targetId
+        }
         const found = VIDEO_PROJECTS.find(
           (p) => p.id === targetId || p.artfantasiaPostId === targetId
         );
         if (found) {
           setActiveProject(found);
+          applyProjectMetaTags(found);
+          const cleanPath = `/video/${encodeURIComponent(found.id)}`;
+          if (window.location.pathname !== cleanPath || window.location.hash) {
+            window.history.replaceState(null, '', cleanPath);
+          }
+          return;
         }
-      } else if (activeProject) {
-        setActiveProject(null);
       }
+
+      setActiveProject(null);
     };
 
-    handleHashCheck();
-    window.addEventListener('hashchange', handleHashCheck);
-    return () => window.removeEventListener('hashchange', handleHashCheck);
-  }, [activeProject]);
+    syncProjectFromUrl();
+    window.addEventListener('popstate', syncProjectFromUrl);
+    window.addEventListener('hashchange', syncProjectFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncProjectFromUrl);
+      window.removeEventListener('hashchange', syncProjectFromUrl);
+    };
+  }, []);
 
   const openProjectModal = (project: VideoProject) => {
     setActiveProject(project);
-    window.location.hash = `video-${project.id}`;
-
-    // Dynamically update Open Graph image to the project's representative screen
-    const thumb = project.thumbnailUrl?.startsWith('http') 
-      ? project.thumbnailUrl 
-      : `${window.location.origin}${project.thumbnailUrl || '/og-video.jpg'}`;
-    const ogImg = document.querySelector('meta[property="og:image"]');
-    if (ogImg) ogImg.setAttribute('content', thumb);
-    const ogImgSec = document.querySelector('meta[property="og:image:secure_url"]');
-    if (ogImgSec) ogImgSec.setAttribute('content', thumb);
-    const twImg = document.querySelector('meta[name="twitter:image"]');
-    if (twImg) twImg.setAttribute('content', thumb);
+    const targetPath = `/video/${encodeURIComponent(project.id)}`;
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
+    applyProjectMetaTags(project);
   };
 
   const closeProjectModal = () => {
     setActiveProject(null);
-    if (window.location.hash && window.location.hash.startsWith('#video-')) {
-      history.pushState(null, '', '#video');
+    if (window.location.pathname !== '/video' || window.location.hash) {
+      window.history.pushState(null, '', '/video');
     }
-    // Restore video section's representative screen
-    const ogImg = document.querySelector('meta[property="og:image"]');
-    if (ogImg) ogImg.setAttribute('content', 'https://artfantasia.co.kr/og-video.jpg');
-    const ogImgSec = document.querySelector('meta[property="og:image:secure_url"]');
-    if (ogImgSec) ogImgSec.setAttribute('content', 'https://artfantasia.co.kr/og-video.jpg');
-    const twImg = document.querySelector('meta[name="twitter:image"]');
-    if (twImg) twImg.setAttribute('content', 'https://artfantasia.co.kr/og-video.jpg');
+    restoreVideoSectionMetaTags();
   };
 
   const copyProjectLink = (project: VideoProject, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    const shareUrl = `${window.location.origin}/video#video-${project.id}`;
+    const targetPath = `/video/${encodeURIComponent(project.id)}`;
+    const shareUrl = `${window.location.origin}${targetPath}`;
 
-    // Ensure OG tags match this project's representative screen
-    const thumb = project.thumbnailUrl?.startsWith('http') 
-      ? project.thumbnailUrl 
-      : `${window.location.origin}${project.thumbnailUrl || '/og-video.jpg'}`;
-    const ogImg = document.querySelector('meta[property="og:image"]');
-    if (ogImg) ogImg.setAttribute('content', thumb);
-    const twImg = document.querySelector('meta[name="twitter:image"]');
-    if (twImg) twImg.setAttribute('content', thumb);
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.replaceState(null, '', targetPath);
+    }
+    applyProjectMetaTags(project);
+
+    const fallbackCopy = () => {
+      navigator.clipboard.writeText(shareUrl);
+      setCopiedId(project.id);
+      setTimeout(() => setCopiedId(null), 2500);
+    };
 
     // Native Web Share API (KakaoTalk, mobile SNS share sheet)
     if (navigator.share) {
       navigator.share({
-        title: `${project.title} | 아트판타지아 영상제작`,
-        text: `[아트판타지아 영상제작] ${project.client} - ${project.title}`,
+        title: project.title,
+        text: `${project.client} - ${project.title}`,
         url: shareUrl,
       }).then(() => {
         setCopiedId(project.id);
         setTimeout(() => setCopiedId(null), 2500);
       }).catch((err) => {
         if (err.name !== 'AbortError') {
-          navigator.clipboard.writeText(shareUrl);
-          window.location.hash = `video-${project.id}`;
-          setCopiedId(project.id);
-          setTimeout(() => setCopiedId(null), 2500);
+          fallbackCopy();
         }
       });
     } else {
-      navigator.clipboard.writeText(shareUrl);
-      window.location.hash = `video-${project.id}`;
-      setCopiedId(project.id);
-      setTimeout(() => setCopiedId(null), 2500);
+      fallbackCopy();
     }
   };
 
@@ -838,7 +910,7 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
         {activeProject && (
           <div
             onClick={closeProjectModal}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fade-in"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#09090b] animate-fade-in"
           >
             <div
               onClick={(e) => e.stopPropagation()}
@@ -889,12 +961,11 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
               {/* Real YouTube Video Player Screen or Confidential Notice Screen */}
               <div className="relative aspect-video w-full bg-zinc-950 overflow-hidden flex items-center justify-center">
                 {activeProject.youtubeId ? (
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${activeProject.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  <YouTubeEmbed
+                    videoId={activeProject.youtubeId}
                     title={activeProject.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="w-full h-full border-0"
+                    autoplay
+                    nocookie
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 bg-zinc-950 text-center relative overflow-hidden">

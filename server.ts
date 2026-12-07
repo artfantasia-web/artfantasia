@@ -139,6 +139,23 @@ app.get(legacyNotices, (_req, res) => {
 });
 
 
+// Serve dedicated per-video share HTML pages (/video/:id) for KakaoTalk & SNS previews
+app.get(['/video/:id', '/video/:id/'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  const safeId = String(req.params.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+  if (safeId) {
+    const projectHtml = path.join(distPath, 'video', safeId, 'index.html');
+    if (fs.existsSync(projectHtml)) {
+      return res.sendFile(projectHtml);
+    }
+  }
+  const videoHtml = path.join(distPath, 'video', 'index.html');
+  if (fs.existsSync(videoHtml)) {
+    return res.sendFile(videoHtml);
+  }
+  res.sendFile(path.join(distPath, 'index.html'));
+});
+
 // Serve dedicated HTML for independent sub-pages if available
 const subpages = ['about', 'video', 'audio', 'afanmusic', 'marketing', 'notice', 'inquiry'];
 subpages.forEach((page) => {

@@ -4,10 +4,20 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
+import {
+  extractVideoProjectsForShare,
+  buildVideoProjectHtml,
+} from './src/utils/videoSharePage';
 
 const rootDir = typeof import.meta.dirname !== 'undefined'
   ? import.meta.dirname
   : path.dirname(fileURLToPath(import.meta.url));
+
+function loadVideoProjectsFromSource() {
+  const contentPath = path.resolve(rootDir, 'src/data/content.ts');
+  if (!fs.existsSync(contentPath)) return [];
+  return extractVideoProjectsForShare(fs.readFileSync(contentPath, 'utf-8'));
+}
 
 export default defineConfig(() => {
   return {
@@ -17,7 +27,7 @@ export default defineConfig(() => {
       {
         name: 'feed-and-llms-dev-middleware',
         configureServer(server) {
-          server.middlewares.use((req, res, next) => {
+          server.middlewares.use(async (req, res, next) => {
             const url = req.url?.split('?')[0];
             if (url === '/robots.txt') {
               const filePath = path.resolve('public/robots.txt');
@@ -52,8 +62,52 @@ export default defineConfig(() => {
               }
             }
 
+            // Serve dedicated per-video Open Graph HTML for /video/:id in dev
+            const videoMatch = url?.match(/^\/video\/([^/]+)\/?$/i);
+            if (videoMatch && videoMatch[1] && !videoMatch[1].includes('.')) {
+              const targetId = decodeURIComponent(videoMatch[1]);
+              const projects = loadVideoProjectsFromSource();
+              const project = projects.find(
+                (p) => p.id === targetId || p.artfantasiaPostId === targetId
+              );
+              const templatePath = path.resolve(rootDir, 'video/index.html');
+              if (project && fs.existsSync(templatePath)) {
+                try {
+                  const proto = (req.headers['x-forwarded-proto'] as string) || 'https';
+                  const host = (req.headers['x-forwarded-host'] as string) || req.headers.host || 'artfantasia.co.kr';
+                  const origin = `${proto}://${host}`;
+                  const rawTemplate = fs.readFileSync(templatePath, 'utf-8');
+                  const withMeta = buildVideoProjectHtml(rawTemplate, project, origin);
+                  const transformed = await server.transformIndexHtml(req.url || `/video/${project.id}`, withMeta);
+                  res.statusCode = 200;
+                  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                  res.end(transformed);
+                  return;
+                } catch (err) {
+                  return next(err);
+                }
+              }
+            }
+
             next();
           });
+        },
+      },
+      {
+        name: 'generate-video-project-share-pages',
+        closeBundle() {
+          const distVideoTemplatePath = path.resolve(rootDir, 'dist/video/index.html');
+          if (!fs.existsSync(distVideoTemplatePath)) return;
+          const templateHtml = fs.readFileSync(distVideoTemplatePath, 'utf-8');
+          const projects = loadVideoProjectsFromSource();
+          for (const project of projects) {
+            const safeId = project.id.replace(/[^A-Za-z0-9_-]/g, '');
+            if (!safeId) continue;
+            const outDir = path.resolve(rootDir, 'dist/video', safeId);
+            fs.mkdirSync(outDir, { recursive: true });
+            const projectHtml = buildVideoProjectHtml(templateHtml, project, 'https://artfantasia.co.kr');
+            fs.writeFileSync(path.join(outDir, 'index.html'), projectHtml, 'utf-8');
+          }
         },
       },
     ],

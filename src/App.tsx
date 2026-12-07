@@ -75,6 +75,30 @@ const getNoticeIdFromUrl = (): string | null => {
   return null;
 };
 
+const getVideoIdFromUrl = (): string | null => {
+  if (typeof window === 'undefined') return null;
+
+  const pathMatch = window.location.pathname.match(/^\/video\/([^/]+)\/?$/i);
+  if (pathMatch && pathMatch[1]) {
+    try {
+      return decodeURIComponent(pathMatch[1]).trim() || null;
+    } catch {
+      return pathMatch[1].trim() || null;
+    }
+  }
+
+  const hashMatch = window.location.hash.match(/^#\/?video-(.+)$/i);
+  if (hashMatch && hashMatch[1]) {
+    try {
+      return decodeURIComponent(hashMatch[1]).trim() || null;
+    } catch {
+      return hashMatch[1].trim() || null;
+    }
+  }
+
+  return null;
+};
+
 const PAGE_SEO_MAP: Record<NavCategory, { title: string; desc: string; path: string; image: string }> = {
   home: {
     title: '아트판타지아 | ArtFantasia - 홍보영상 · 광고영상 · AI영상제작 · 미디어파사드 · 음악라디오 · 종합마케팅',
@@ -147,9 +171,12 @@ function AppContent() {
   }, []);
 
   // Synchronize document title, meta description, canonical link, and OpenGraph preview images with active page
-  // Notice detail pages (/notice/:id) manage their own dynamic SEO metadata once loaded from Supabase.
+  // Notice detail pages (/notice/:id) and direct video pages (/video/:id) manage their own dynamic SEO metadata.
   useEffect(() => {
     if (activeSection === 'notice' && activeNoticeId) {
+      return;
+    }
+    if (activeSection === 'video' && getVideoIdFromUrl()) {
       return;
     }
 

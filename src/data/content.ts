@@ -92,6 +92,35 @@ export const COMPANY_INFO = {
 
 export const VIDEO_PROJECTS: VideoProject[] = [
   {
+    "id": "vid-388",
+    "title": "바다를 위해 우리가 반드시 해야 할 일 \"해양오염퇴적물 정화사업\"",
+    "client": "해양수산부 · KOEM 해양환경공단",
+    "category": "corporate",
+    "categoryLabel": "해양·공공 홍보영상",
+    "year": "2026",
+    "youtubeId": "ws0bbgJzBFM",
+    "thumbnailUrl": "https://img.youtube.com/vi/ws0bbgJzBFM/maxresdefault.jpg",
+    "badge": "최신 공공·해양 프로젝트",
+    "role": [
+      "기획 및 연출",
+      "해양 현장 촬영",
+      "모션 그래픽",
+      "사운드 디자인"
+    ],
+    "description": "해양수산부와 해양환경공단(KOEM)이 추진하는 '해양오염퇴적물 정화사업'의 필요성과 가치를 담아낸 공식 홍보영상. 항만과 연안에 축적된 오염퇴적물을 정화하여 건강한 해양 생태계를 회복하는 과정과 메시지를 생생하게 전달합니다.",
+    "keyHighlights": [
+      "해양수산부 · 해양환경공단(KOEM) 공식 프로젝트",
+      "해양오염퇴적물 정화사업의 핵심 가치와 과정 시각화",
+      "깨끗한 바다와 해양 생태계 회복 메시지 전달"
+    ],
+    "stillColors": [
+      "#0c4a6e",
+      "#0369a1",
+      "#0f766e",
+      "#082f49"
+    ]
+  },
+  {
     "id": "vid-380",
     "artfantasiaPostId": "380",
     "title": "우리에게 AI녀석은 멋진 도구_Change the Game",

@@ -3,6 +3,7 @@ import { useNotices } from '../context/NoticeContext';
 import { NoticeItem } from '../types';
 import { Pin, Search, Calendar, Share2, Check, ArrowLeft, Youtube, Plus, Edit2, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { StandardSectionHeader } from './StandardSectionHeader';
+import { YouTubeEmbed, attachYoutubeDisableCaptions } from './YouTubeEmbed';
 import { formatNoticeContent, extractEmbeddedYoutubeIds, extractYoutubeVideoId } from '../utils/formatNotice';
 import { applyNoticeDetailSeo, formatNoticeSlug } from '../utils/seo';
 
@@ -111,6 +112,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
   const [isFetchingDetail, setIsFetchingDetail] = useState(false);
   const [copied, setCopied] = useState(false);
   const lastCountedIdRef = React.useRef<string | null>(null);
+  const articleBodyRef = React.useRef<HTMLDivElement | null>(null);
 
   const listMatch = useMemo(
     () =>
@@ -170,6 +172,19 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
         window.history.replaceState(null, '', canonicalPath);
       }
     }
+  }, [activeNotice]);
+
+  // Disable YouTube auto-captions for any inline YouTube iframes rendered inside notice article body
+  useEffect(() => {
+    const container = articleBodyRef.current;
+    if (!container || !activeNotice) return;
+    const iframes = Array.from(container.querySelectorAll<HTMLIFrameElement>('iframe')).filter((el) =>
+      /(?:youtube\.com|youtube-nocookie\.com)\/embed\//i.test(el.src)
+    );
+    const cleanups = iframes.map((iframe) => attachYoutubeDisableCaptions(iframe));
+    return () => {
+      cleanups.forEach((cleanup) => cleanup());
+    };
   }, [activeNotice]);
 
   const filteredNotices = notices.filter((item) => {
@@ -502,12 +517,9 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
               {activeNotice.youtubeId && (
                 <div className="my-6">
                   <div className="w-[80%] max-w-[720px] mx-auto aspect-video rounded-xl overflow-hidden bg-black border border-zinc-800 shadow-2xl">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${activeNotice.youtubeId}`}
+                    <YouTubeEmbed
+                      videoId={activeNotice.youtubeId}
                       title={activeNotice.title}
-                      className="w-full h-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
                     />
                   </div>
                 </div>
@@ -534,6 +546,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
 
               {/* Main Content Paragraphs (Supports Text & HTML) */}
               <div
+                ref={articleBodyRef}
                 itemProp="articleBody"
                 className="py-4 space-y-4 text-sm sm:text-base text-zinc-200 leading-relaxed font-sans after:content-[''] after:block after:clear-both"
               >
