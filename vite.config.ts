@@ -7,6 +7,10 @@ import { defineConfig } from 'vite';
 import {
   extractVideoProjectsForShare,
   buildVideoProjectHtml,
+  buildVideoIndexHtml,
+  buildRootIndexPortfolioHtml,
+  buildVideoSitemapXml,
+  buildLlmsPortfolioSection,
 } from './src/utils/videoSharePage';
 
 const rootDir = typeof import.meta.dirname !== 'undefined'
@@ -17,6 +21,15 @@ function loadVideoProjectsFromSource() {
   const contentPath = path.resolve(rootDir, 'src/data/content.ts');
   if (!fs.existsSync(contentPath)) return [];
   return extractVideoProjectsForShare(fs.readFileSync(contentPath, 'utf-8'));
+}
+
+function upsertLlmsPortfolioSection(llmsText: string, projects: ReturnType<typeof loadVideoProjectsFromSource>) {
+  const section = buildLlmsPortfolioSection(projects, 'https://artfantasia.co.kr');
+  const markerRegex = /\n---\n\n## 11\. 공식 영상제작 포트폴리오 전체 작품 목록[\s\S]*$/;
+  if (markerRegex.test(llmsText)) {
+    return llmsText.replace(markerRegex, `\n---\n\n${section}`);
+  }
+  return `${llmsText.trimEnd()}\n\n---\n\n${section}`;
 }
 
 export default defineConfig(() => {
@@ -40,14 +53,13 @@ export default defineConfig(() => {
               }
             }
             if (url === '/sitemap.xml') {
-              const filePath = path.resolve('public/sitemap.xml');
-              if (fs.existsSync(filePath)) {
-                res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-                res.setHeader('X-Robots-Tag', 'all');
-                res.setHeader('Access-Control-Allow-Origin', '*');
-                res.end(fs.readFileSync(filePath));
-                return;
-              }
+              const projects = loadVideoProjectsFromSource();
+              const xml = buildVideoSitemapXml(projects, 'https://artfantasia.co.kr');
+              res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+              res.setHeader('X-Robots-Tag', 'all');
+              res.setHeader('Access-Control-Allow-Origin', '*');
+              res.end(xml);
+              return;
             }
             if (url === '/rss' || url === '/feed') {
               req.url = '/rss.xml';
@@ -56,13 +68,15 @@ export default defineConfig(() => {
             if (url === '/llms.txt' || url === '/.well-known/llms.txt') {
               const filePath = path.resolve('public/llms.txt');
               if (fs.existsSync(filePath)) {
+                const projects = loadVideoProjectsFromSource();
+                const updated = upsertLlmsPortfolioSection(fs.readFileSync(filePath, 'utf-8'), projects);
                 res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-                res.end(fs.readFileSync(filePath));
+                res.end(updated);
                 return;
               }
             }
 
-            // Serve dedicated per-video Open Graph HTML for /video/:id in dev
+            // Serve dedicated per-video Open Graph & SEO HTML for /video/:id in dev
             const videoMatch = url?.match(/^\/video\/([^/]+)\/?$/i);
             if (videoMatch && videoMatch[1] && !videoMatch[1].includes('.')) {
               const targetId = decodeURIComponent(videoMatch[1]);
@@ -96,17 +110,48 @@ export default defineConfig(() => {
       {
         name: 'generate-video-project-share-pages',
         closeBundle() {
-          const distVideoTemplatePath = path.resolve(rootDir, 'dist/video/index.html');
-          if (!fs.existsSync(distVideoTemplatePath)) return;
-          const templateHtml = fs.readFileSync(distVideoTemplatePath, 'utf-8');
           const projects = loadVideoProjectsFromSource();
-          for (const project of projects) {
-            const safeId = project.id.replace(/[^A-Za-z0-9_-]/g, '');
-            if (!safeId) continue;
-            const outDir = path.resolve(rootDir, 'dist/video', safeId);
-            fs.mkdirSync(outDir, { recursive: true });
-            const projectHtml = buildVideoProjectHtml(templateHtml, project, 'https://artfantasia.co.kr');
-            fs.writeFileSync(path.join(outDir, 'index.html'), projectHtml, 'utf-8');
+          if (projects.length === 0) return;
+
+          // 1. Generate dedicated /video/:id/index.html pages with VideoObject + FAQPage producer attribution
+          const distVideoTemplatePath = path.resolve(rootDir, 'dist/video/index.html');
+          if (fs.existsSync(distVideoTemplatePath)) {
+            const rawVideoIndexHtml = fs.readFileSync(distVideoTemplatePath, 'utf-8');
+            for (const project of projects) {
+              const safeId = project.id.replace(/[^A-Za-z0-9_-]/g, '');
+              if (!safeId) continue;
+              const outDir = path.resolve(rootDir, 'dist/video', safeId);
+              fs.mkdirSync(outDir, { recursive: true });
+              const projectHtml = buildVideoProjectHtml(rawVideoIndexHtml, project, 'https://artfantasia.co.kr');
+              fs.writeFileSync(path.join(outDir, 'index.html'), projectHtml, 'utf-8');
+            }
+
+            // 2. Enrich dist/video/index.html with complete ItemList of all portfolio VideoObjects
+            const enrichedVideoIndex = buildVideoIndexHtml(rawVideoIndexHtml, projects, 'https://artfantasia.co.kr');
+            fs.writeFileSync(distVideoTemplatePath, enrichedVideoIndex, 'utf-8');
+          }
+
+          // 3. Enrich dist/index.html #seo-fallback with all portfolio video titles -> 제작사 아트판타지아
+          const distRootIndexPath = path.resolve(rootDir, 'dist/index.html');
+          if (fs.existsSync(distRootIndexPath)) {
+            const rawRootHtml = fs.readFileSync(distRootIndexPath, 'utf-8');
+            const enrichedRootHtml = buildRootIndexPortfolioHtml(rawRootHtml, projects);
+            fs.writeFileSync(distRootIndexPath, enrichedRootHtml, 'utf-8');
+          }
+
+          // 4. Write complete Google Video Sitemap XML to dist/sitemap.xml
+          const distSitemapPath = path.resolve(rootDir, 'dist/sitemap.xml');
+          fs.writeFileSync(distSitemapPath, buildVideoSitemapXml(projects, 'https://artfantasia.co.kr'), 'utf-8');
+
+          // 5. Sync complete portfolio credit index into dist/llms.txt and dist/.well-known/llms.txt
+          const distLlmsPath = path.resolve(rootDir, 'dist/llms.txt');
+          const distWellKnownLlmsPath = path.resolve(rootDir, 'dist/.well-known/llms.txt');
+          if (fs.existsSync(distLlmsPath)) {
+            const updatedLlms = upsertLlmsPortfolioSection(fs.readFileSync(distLlmsPath, 'utf-8'), projects);
+            fs.writeFileSync(distLlmsPath, updatedLlms, 'utf-8');
+            if (fs.existsSync(path.dirname(distWellKnownLlmsPath))) {
+              fs.writeFileSync(distWellKnownLlmsPath, updatedLlms, 'utf-8');
+            }
           }
         },
       },

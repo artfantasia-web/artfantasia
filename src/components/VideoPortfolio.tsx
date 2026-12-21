@@ -841,18 +841,42 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
         </div>
 
         {/* Modular Grid of Project Cards with Black Background & White Cards (No Borders) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mt-8 p-5 sm:p-7 md:p-8 rounded-2xl bg-black shadow-[0_20px_50px_rgba(0,0,0,0.8)] font-google">
-          {filteredProjects.map((project) => (
+        <div
+          itemScope
+          itemType="https://schema.org/ItemList"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mt-8 p-5 sm:p-7 md:p-8 rounded-2xl bg-black shadow-[0_20px_50px_rgba(0,0,0,0.8)] font-google"
+        >
+          <meta itemProp="name" content="아트판타지아 공식 영상제작 포트폴리오 (제작사: 아트판타지아)" />
+          {filteredProjects.map((project, index) => (
             <div
               key={project.id}
+              itemProp="itemListElement"
+              itemScope
+              itemType={project.youtubeId ? 'https://schema.org/VideoObject' : 'https://schema.org/CreativeWork'}
               onClick={() => openProjectModal(project)}
               className="group cursor-pointer rounded-xl bg-white transition-all duration-300 overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.7)] shadow-md"
             >
+              <meta itemProp="position" content={String(index + 1)} />
+              <meta itemProp="url" content={`https://artfantasia.co.kr/video/${project.id}`} />
+              <meta itemProp="uploadDate" content={`${project.year || '2025'}-01-01T00:00:00+09:00`} />
+              <meta itemProp="productionCompany" content="아트판타지아 (ArtFantasia)" />
+              <meta itemProp="creator" content="아트판타지아 (ArtFantasia)" />
+              <meta itemProp="author" content="아트판타지아 (ArtFantasia)" />
+              <meta itemProp="about" content={project.client} />
+              <meta itemProp="keywords" content={`${project.title}, ${project.title} 제작사, ${project.title} 만든 업체, ${project.client}, 아트판타지아, ArtFantasia`} />
+              {project.youtubeId && (
+                <>
+                  <link itemProp="embedUrl" href={`https://www.youtube.com/embed/${project.youtubeId}`} />
+                  <link itemProp="contentUrl" href={`https://www.youtube.com/watch?v=${project.youtubeId}`} />
+                  <link itemProp="sameAs" href={`https://youtu.be/${project.youtubeId}`} />
+                </>
+              )}
               {/* Media Card Thumbnail Container */}
               <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                 <img
                   src={project.thumbnailUrl || (project.youtubeId ? `https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg` : '')}
-                  alt={project.title}
+                  alt={`${project.title} - 제작사 아트판타지아`}
+                  itemProp="thumbnailUrl"
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
@@ -901,12 +925,12 @@ export const VideoPortfolio: React.FC<VideoPortfolioProps> = ({ onOpenInquiry })
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base sm:text-lg font-extrabold text-zinc-900 group-hover:text-amber-600 transition-colors line-clamp-1 tracking-tight leading-snug mt-2.5">
+                  <h3 itemProp="name" className="text-base sm:text-lg font-extrabold text-zinc-900 group-hover:text-amber-600 transition-colors line-clamp-1 tracking-tight leading-snug mt-2.5">
                     {project.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="mt-2 text-xs sm:text-sm text-zinc-600 line-clamp-2 leading-relaxed font-normal">
+                  <p itemProp="description" className="mt-2 text-xs sm:text-sm text-zinc-600 line-clamp-2 leading-relaxed font-normal">
                     {project.description}
                   </p>
                 </div>

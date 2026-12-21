@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <!-- 메인 홈페이지 -->
   <url>
     <loc>https://artfantasia.co.kr/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,7 +12,7 @@
   <!-- 1. 회사소개 (About) -->
   <url>
     <loc>https://artfantasia.co.kr/about</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -19,7 +20,7 @@
   <!-- 2. 영상제작 (Video & Film) -->
   <url>
     <loc>https://artfantasia.co.kr/video</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -27,7 +28,7 @@
   <!-- 3. 라디오광고 (Radio CM & Audio) -->
   <url>
     <loc>https://artfantasia.co.kr/audio</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -35,7 +36,7 @@
   <!-- 4. 아판뮤직 (Afan Music) -->
   <url>
     <loc>https://artfantasia.co.kr/afanmusic</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -43,7 +44,7 @@
   <!-- 5. 마케팅 (Integrated Marketing) -->
   <url>
     <loc>https://artfantasia.co.kr/marketing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,7 +52,7 @@
   <!-- 6. 소식 (News & Notice) -->
   <url>
     <loc>https://artfantasia.co.kr/notice</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -59,8 +60,833 @@
   <!-- 7. 제작문의 (Inquiry & Quotation) -->
   <url>
     <loc>https://artfantasia.co.kr/inquiry</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+
+  <!-- 개별 영상제작 포트폴리오 페이지 (총 59편 · 제작사: 아트판타지아) -->
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-388</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/ws0bbgJzBFM/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>바다를 위해 우리가 반드시 해야 할 일 &quot;해양오염퇴적물 정화사업&quot; | 제작사 아트판타지아</video:title>
+      <video:description>바다를 위해 우리가 반드시 해야 할 일 &quot;해양오염퇴적물 정화사업&quot; (해양수산부 · KOEM 해양환경공단, 2026년) - 공식 제작사 아트판타지아(ArtFantasia). 해양수산부와 해양환경공단(KOEM)이 추진하는 &apos;해양오염퇴적물 정화사업&apos;의 필요성과 가치를 담아낸 공식 홍보영상. 항만과 연안에 축적된 오염퇴적물을 정화하여 건강한 해양 생태계를 회복하는 과정과 메시지를 생생하게 전달합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ws0bbgJzBFM</video:player_loc>
+      <video:publication_date>2026-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-380</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/gwL9BeqEzv4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>우리에게 AI녀석은 멋진 도구_Change the Game | 제작사 아트판타지아</video:title>
+      <video:description>우리에게 AI녀석은 멋진 도구_Change the Game (아트판타지아 (ArtFantasia), 2025년) - 공식 제작사 아트판타지아(ArtFantasia). 영상과 음악 모두 생성형 AI 기술을 접목하여 100% 자체 제작된 아트판타지아의 혁신 브랜드 필름. &quot;우리에게 AI녀석은 아주 멋진 도구지!&quot; 끊임없는 도전과 트렌드 창조의 메시지를 감각적인 비트와 비주얼로 표현했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/gwL9BeqEzv4</video:player_loc>
+      <video:duration>90</video:duration>
+      <video:publication_date>2025-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-338</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/jsrCwnvL-zE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>디섹(dsec) - Total Engineering Solution | 제작사 아트판타지아</video:title>
+      <video:description>디섹(dsec) - Total Engineering Solution (DSEC, 2023년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;우리의 꿈은 바다에 있습니다.&quot; 세계적인 조선·해양 종합 엔지니어링 기업 DSEC의 선박 설계, 자재 공급, 품질 관리 역량을 웅장한 사운드와 비주얼로 표현한 메인 기업 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/jsrCwnvL-zE</video:player_loc>
+      <video:duration>225</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-386</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/G7OHKzLHTFk/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>사이버위협 능동대응 시스템 | 제작사 아트판타지아</video:title>
+      <video:description>사이버위협 능동대응 시스템 (ETRI · 방위사업청 · 국방기술진흥연구소, 2025년) - 공식 제작사 아트판타지아(ArtFantasia). 가상의 해커부대가 국방정보통신망을 공격하는 시나리오와 신뢰 기반 동적 경계망(TAD) 대시보드 시연을 교차 편집해 국방 사이버 위협 능동대응 기술의 작동 원리와 신뢰성을 직관적으로 전달합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/G7OHKzLHTFk</video:player_loc>
+      <video:duration>260</video:duration>
+      <video:publication_date>2025-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-348</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/WMVRwmhsm9I/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>현대자동차그룹 메타플랜트 아메리카(HMGMA) | 제작사 아트판타지아</video:title>
+      <video:description>현대자동차그룹 메타플랜트 아메리카(HMGMA) (현대자동차그룹 (HYUNDAI), 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 미국 알라바마 &amp; 조지아 주에서 건설 중인 현대자동차그룹 전기차 전용 신공장(HMGMA)의 광활한 스케일과 미래 전동화 생태계 현장을 생생한 영상으로 담아낸 글로벌 건설 현장 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/WMVRwmhsm9I</video:player_loc>
+      <video:duration>190</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-369</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/TfPQOdqqDXw/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>&quot;배달쑤맨&quot; - [대구로]로 대구를 지키는 영웅 | 제작사 아트판타지아</video:title>
+      <video:description>&quot;배달쑤맨&quot; - [대구로]로 대구를 지키는 영웅 (대구광역시 · 대구테크노파크 · 인성데이타, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 대구 공공 배달앱 &quot;대구로&quot;의 지역 상생 철학을 슈퍼히어로 콘셉트로 유쾌하게 연출. 삼성라이온즈 에이스 원태인 투수와 이수진 치어리더의 유쾌한 열연이 돋보이는 바이럴 광고입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/TfPQOdqqDXw</video:player_loc>
+      <video:duration>110</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-385</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/t4sfQydzol0/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>한국농어촌공사 홍수예경보시스템 | 제작사 아트판타지아</video:title>
+      <video:description>한국농어촌공사 홍수예경보시스템 (한국농어촌공사, 2025년) - 공식 제작사 아트판타지아(ArtFantasia). 빅데이터와 AI를 활용해 저수지 수위와 강우량을 실시간 계측하고 최대 6시간 전 위험을 사전 예측하는 한국농어촌공사의 첨단 홍수예경보시스템을 체감도 높게 연출한 안전 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/t4sfQydzol0</video:player_loc>
+      <video:duration>200</video:duration>
+      <video:publication_date>2025-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-360</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/sWfT7h45BQI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>청소년 불법도박 근절 공익광고 | 제작사 아트판타지아</video:title>
+      <video:description>청소년 불법도박 근절 공익광고 (사행산업통합감독위원회, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 청소년들의 일상 속에 스며든 불법 온라인 도박의 유혹과 위험성을 경고하고, 건강한 성장을 지키기 위한 국무총리 소속 사행산업통합감독위원회의 방송 공익광고입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/sWfT7h45BQI</video:player_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-368</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/2q_9bWn-plA/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대한민국 정부 &quot;행복의 미래로 달려가!&quot; | 제작사 아트판타지아</video:title>
+      <video:description>대한민국 정부 &quot;행복의 미래로 달려가!&quot; (대한민국 정부, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 희망찬 미래로 나아가는 국민들의 역동적인 모습과 국가 정책의 혜택을 따뜻하고 활기찬 리듬감으로 엮어낸 대한민국 정부 공식 정책 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/2q_9bWn-plA</video:player_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-381</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/F_BXp6ZRGCM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>내 꿈을 향한 빠른 길 찾기 - &quot;직업계고&quot; TVCF | 제작사 아트판타지아</video:title>
+      <video:description>내 꿈을 향한 빠른 길 찾기 - &quot;직업계고&quot; TVCF (교육부 · 한국직업능력연구원, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 꿈을 향해 실력으로 도전하는 청소년들의 실제 교육 현장과 역동적인 미래 비전을 담은 지상파 공중파 방송 TVCF 광고. 심의부터 송출까지 원스톱으로 완성했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/F_BXp6ZRGCM</video:player_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-244</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/Tqsz8nwsGU4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>삼성 더세로(The Sero)TV &quot;유럽 4K&quot; | 제작사 아트판타지아</video:title>
+      <video:description>삼성 더세로(The Sero)TV &quot;유럽 4K&quot; (삼성전자 (SAMSUNG), 2022년) - 공식 제작사 아트판타지아(ArtFantasia). 세로형과 가로형 스크린의 전환 혁신을 제시한 삼성전자 The Sero TV의 유럽 4K 비주얼 프로모션 필름. 공간의 미학과 모바일 네이티브 세대의 라이프스타일을 담아낸 감각적인 영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Tqsz8nwsGU4</video:player_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2022-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-389</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-383</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/pAaj0LhN29E/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>USG공유대학 2.0 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>USG공유대학 2.0 홍보영상 (울산·경남지역혁신플랫폼, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 울산·경남 지역 대학과 기업이 함께 손잡고 미래 신산업 분야 맞춤 인재를 양성하는 USG공유대학 2.0의 혁신적인 교육 생태계와 학생 지원 혜택을 소개합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/pAaj0LhN29E</video:player_loc>
+      <video:duration>150</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-382</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/2kNCFf1dMf4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>화인코왁 2025 ADEX 행사용 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>화인코왁 2025 ADEX 행사용 홍보영상 (화인코왁 (FINE KOWAC), 2025년) - 공식 제작사 아트판타지아(ArtFantasia). 서울 ADEX 2025 항공우주 및 방위산업전시회 부스 메인 상영용 영상. 항공/방위산업 핵심 정밀 부품 가공 기술과 글로벌 품질 경쟁력을 해외 바이어들에게 각인시키는 고화질 프로모션입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/2kNCFf1dMf4</video:player_loc>
+      <video:duration>160</video:duration>
+      <video:publication_date>2025-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-216-beijing</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/j3XMuAQrP9w/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대한민국 고딩들의 좌충우돌 해외여행기 (중국 북경 편) | 제작사 아트판타지아</video:title>
+      <video:description>대한민국 고딩들의 좌충우돌 해외여행기 (중국 북경 편) (우송대학교 (Woosong University), 2019년) - 공식 제작사 아트판타지아(ArtFantasia). 진짜 글로벌 대학 우송대학교와 함께하는 &apos;대한민국 고딩들의 좌충우돌 해외여행기&apos; 북경 편! 고등학생 원정대(화성반월고 최주희, 대전둔산여고 서혜인, 인천원당고 전지현)가 중국 최고 명문 북경대학교와 북경외국어대학교를 직접 탐방하며 펼치는 생생하고 유쾌한 글로벌 견문록입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/j3XMuAQrP9w</video:player_loc>
+      <video:duration>510</video:duration>
+      <video:publication_date>2019-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-216-singapore</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Yryd3WOO_Jg/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대한민국 고딩들의 좌충우돌 해외여행기 (싱가포르 편) | 제작사 아트판타지아</video:title>
+      <video:description>대한민국 고딩들의 좌충우돌 해외여행기 (싱가포르 편) (우송대학교 (Woosong University), 2019년) - 공식 제작사 아트판타지아(ArtFantasia). 진짜 글로벌 대학 우송대학교와 함께하는 &apos;대한민국 고딩들의 좌충우돌 해외여행기&apos; 싱가포르 편! 고교생 원정대(충남여고 김시은, 충주대원고 김기영, 아산고 임준범)가 아시아 명문 난양공과대학교(NTU)를 방문하고 싱가포르를 누비며 글로벌 시야를 넓혀가는 활기찬 여정을 그렸습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Yryd3WOO_Jg</video:player_loc>
+      <video:duration>495</video:duration>
+      <video:publication_date>2019-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-216-usa</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/diJQJXodfrA/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대한민국 고딩들의 좌충우돌 해외여행기 (미국 시카고 편) | 제작사 아트판타지아</video:title>
+      <video:description>대한민국 고딩들의 좌충우돌 해외여행기 (미국 시카고 편) (우송대학교 (Woosong University), 2019년) - 공식 제작사 아트판타지아(ArtFantasia). 진짜 글로벌 대학 우송대학교와 함께하는 &apos;대한민국 고딩들의 좌충우돌 해외여행기&apos; 미국 시카고 편! 호수돈여고 김주연, 길원여고 김인영 양이 미국 명문 노스웨스턴 대학교와 글로벌 기업 퍼포믹스를 탐방하며 드넓은 세계를 직접 경험하는 도전과 성장의 순간을 생생하게 담았습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/diJQJXodfrA</video:player_loc>
+      <video:duration>540</video:duration>
+      <video:publication_date>2019-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-387</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/51zFUX6d6xQ/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대전산업단지 스마트 물류플랫폼 | 제작사 아트판타지아</video:title>
+      <video:description>대전산업단지 스마트 물류플랫폼 (한국산업단지공단 · 대전산업단지, 2025년) - 공식 제작사 아트판타지아(ArtFantasia). 디지털 물류 자동화와 공동 물류 체계 구축을 통해 입주 기업의 물류비를 절감하고 경쟁력을 높이는 대전스마트그린산단의 미래형 물류 플랫폼 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/51zFUX6d6xQ</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2025-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-372</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-373</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-374</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-361</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-375</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-310</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/iv00xa1OZK4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>GP(Global Partnership) - KOTRA | 제작사 아트판타지아</video:title>
+      <video:description>GP(Global Partnership) - KOTRA (KOTRA (대한무역투자진흥공사), 2023년) - 공식 제작사 아트판타지아(ArtFantasia). 세계 무대로 뻗어나가는 국내 유망 소부장 기업과 글로벌 바이어를 연결하는 KOTRA의 전략 사업 GP(Global Partnership)의 성과와 비전을 담은 글로벌 비즈니스 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/iv00xa1OZK4</video:player_loc>
+      <video:duration>195</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-366</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/AcSb6Ohdu_o/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>해양환경공단 &quot;표준 예선작업 절차&quot; | 제작사 아트판타지아</video:title>
+      <video:description>해양환경공단 &quot;표준 예선작업 절차&quot; (KOEM 해양환경공단, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;표준 예선작업 절차&quot; 해양환경공단 예선작업절차 안전홍보영상. 작업준비, 정계지 이안, 예선작업, 정계지 복귀에 이르는 전 과정을 실제 해상 현장에서 촬영하여 안전보건 최우선 경영 가치를 실현한 안전 교육·홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/AcSb6Ohdu_o</video:player_loc>
+      <video:duration>250</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-379</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/iod78fbA6xo/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>메타리치 &quot;GA의 길&quot; | 제작사 아트판타지아</video:title>
+      <video:description>메타리치 &quot;GA의 길&quot; (메타리치 (METARICH), 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 고객의 인생 모든 순간에 함께 걷는 든든한 동반자 메타리치. 전문 금융 설계사의 열정과 진정성을 감성적인 시네마토그래피와 아트판타지아 자체 제작 음악으로 담아낸 브랜드 필름입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/iod78fbA6xo</video:player_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-350</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/vrXDH2osZwA/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>금융보안원 | FISCON 2023 | 제작사 아트판타지아</video:title>
+      <video:description>금융보안원 | FISCON 2023 (금융보안원 (FSI), 2023년) - 공식 제작사 아트판타지아(ArtFantasia). 국내 최대 금융보안 컨퍼런스 FISCON 2023의 서막을 여는 메인 오프닝 필름. 디지털 금융 혁신 속 안전한 사이버 방파제의 역할을 웅장한 사운드와 화려한 3D 비주얼로 표현했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/vrXDH2osZwA</video:player_loc>
+      <video:duration>130</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-358</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/cwaFNAE5LEs/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>도전! K스타트업 | &quot;작은 시작, 위대한 변화&quot; | 제작사 아트판타지아</video:title>
+      <video:description>도전! K스타트업 | &quot;작은 시작, 위대한 변화&quot; (중소벤처기업부 · 창업진흥원, 2023년) - 공식 제작사 아트판타지아(ArtFantasia). 대한민국 창업가들의 빛나는 열정과 도전 정신을 응원하는 범부처 합동 창업경진대회 도전! K-스타트업의 역동적인 도전 스토리를 감동적으로 연출한 대표 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/cwaFNAE5LEs</video:player_loc>
+      <video:duration>75</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-367</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/LU1dH6LkxvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>팔공산 프로젝트(대구 동구청) | 제작사 아트판타지아</video:title>
+      <video:description>팔공산 프로젝트(대구 동구청) (대구광역시 동구청, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 놓치지 말아야 할 &quot;인생여행지&quot; &quot;팔공산&quot; - 대한민국 23번째 국립공원 승격 기념 공식 홍보영상. &quot;내일이 기대되는 동구의 아침, 팔공산처럼 빛나는 가치!&quot; 브라질 유튜버 Thalita, 래퍼 탐쓴, 청소년 댄스팀 유노이아, 지역 소방관·경찰관과 함께 역동적이고 감각적인 영상으로 완성했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LU1dH6LkxvE</video:player_loc>
+      <video:duration>170</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-293</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/_F-k7_EfYUo/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>불법도박 공익광고 - &quot;어떤 선택을 하시겠습니까?&quot; | 제작사 아트판타지아</video:title>
+      <video:description>불법도박 공익광고 - &quot;어떤 선택을 하시겠습니까?&quot; (사행산업통합감독위원회 (국무총리 소속), 2022년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;어떤 선택을 하시겠습니까?&quot; 국무총리 소속 사행산업통합감독위원회 불법도박 근절 방송 공익광고. 잘못된 선택이 불러오는 파탄의 위기와 합법적이고 건강한 일상으로의 선택을 강렬한 미장센과 드라마로 대비시켜 전달하는 지상파 방송 캠페인입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/_F-k7_EfYUo</video:player_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2022-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-359</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/5fqYXcBlXMM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>융진 30주년 기념 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>융진 30주년 기념 홍보영상 (융진, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 30년 역사를 넘어 백년 기업을 향해 나아가는 융진의 도전과 성장 스토리. &quot;누구나 갈 수 있지만 아무도 가지 않은 길, 우리가 만들어 갑니다.&quot; 첨단 정밀 기술과 장인정신을 감각적인 영상미로 완성했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/5fqYXcBlXMM</video:player_loc>
+      <video:duration>210</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-357</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/ogRGAESm4qw/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>한국해양마이스터고등학교 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>한국해양마이스터고등학교 홍보영상 (한국해양마이스터고등학교, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;바다로, 세계로, 미래로! 지구의 70% 바다에 너의 무한한 가능성을 펼쳐라!&quot; 미래 해양 산업의 핵심 마이스터를 육성하는 한국해양마이스터고의 역동적인 교육 현장과 비전을 전합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ogRGAESm4qw</video:player_loc>
+      <video:duration>195</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-356</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/Ylm6RNrvnU4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>New Tomorrow(대구 동구청) | 제작사 아트판타지아</video:title>
+      <video:description>New Tomorrow(대구 동구청) (대구광역시 동구청, 2024년) - 공식 제작사 아트판타지아(ArtFantasia). 대구 동구청 2024 대표 홍보영상 &quot;New Tomorrow&quot;. 우리를 표현한다면요? 새로운 내일이 있는 곳! 따뜻한 행복이 가득하고 청정 자연과 첨단 미래산업이 공존하는 새로움 가득한 도시, 내일이 더 기대되는 동구의 눈부신 비전을 시네마틱하게 담아냈습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Ylm6RNrvnU4</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2024-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-346</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/XVhwW5QpUtc/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>사행산업통합감독위원회 오균 위원장 정책 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>사행산업통합감독위원회 오균 위원장 정책 홍보영상 (사행산업통합감독위원회 (국무총리 소속), 2023년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;365일 건전한 사행산업, 36.5℃ 건강한 우리 사회!&quot; 국무총리 소속 사행산업통합감독위원회 오균 위원장이 직접 출연하여 불법 사행산업 근절과 건전한 여가 문화 조성을 위한 정책 비전을 신뢰감 있게 전달합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XVhwW5QpUtc</video:player_loc>
+      <video:duration>165</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-340</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-317</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-330</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/3HoBWsCsrMU/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>도전! K-스타트업 2023 웹드라마형 참가모집 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>도전! K-스타트업 2023 웹드라마형 참가모집 홍보영상 (중소벤처기업부 · 창업진흥원, 2023년) - 공식 제작사 아트판타지아(ArtFantasia). 대한민국 최대 규모 창업경진대회 도전! K-스타트업 2023 참가모집 영상. 2022년 대상 수상자의 감동적인 실화를 바탕으로 탄탄한 웹드라마 형식으로 재구성하여 예비 창업가들의 뜨거운 공감을 이끌어냈습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/3HoBWsCsrMU</video:player_loc>
+      <video:duration>210</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-327</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/z_idGIvtTEo/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>경산수학체험센터 공식 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>경산수학체험센터 공식 홍보영상 (경산수학체험센터 · 경상북도교육청, 2023년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;아주 오래된 전설... 그것을 얻게 되면 창의력과 예술을 표현할 수 있는 힘을 얻는다!&quot; 수학의 위대한 힘과 상상 이상의 재미를 신비로운 스토리텔링과 생생한 체험 장면으로 담아낸 교육 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/z_idGIvtTEo</video:player_loc>
+      <video:duration>190</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-299</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/R6hFBdJPivc/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>국립춘천박물관 20주년 특별기획 &quot;오래의 부탁&quot; | 제작사 아트판타지아</video:title>
+      <video:description>국립춘천박물관 20주년 특별기획 &quot;오래의 부탁&quot; (국립춘천박물관, 2022년) - 공식 제작사 아트판타지아(ArtFantasia). 국립춘천박물관 개관 20주년 특별기획 뮤직비디오 &quot;오래의 부탁&quot;. 가수 지윤과의 감성 컬래버레이션을 통해 오랜 세월을 품어온 문화유산의 숨결과 따뜻한 위로의 메시지를 아름다운 멜로디와 영상미로 선보였습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/R6hFBdJPivc</video:player_loc>
+      <video:duration>250</video:duration>
+      <video:publication_date>2022-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-120</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/DyAu6LB94wU/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>&quot;인도네시아의 꿈&quot; Tidfore(中國) - 인도네시아 대통령 VIP View | 제작사 아트판타지아</video:title>
+      <video:description>&quot;인도네시아의 꿈&quot; Tidfore(中國) - 인도네시아 대통령 VIP View (태부그룹 (Tidfore Group, 中國), 2017년) - 공식 제작사 아트판타지아(ArtFantasia). 중국 태부그룹(Tidfore)의 의뢰로 인도네시아 조코 위도도(Jokowi) 대통령 VIP 시사회(VIP View)를 목적으로 제작된 초대형 글로벌 프로젝트. 다양한 문화와 천혜의 자연, 무한한 자원을 품은 인도네시아의 미래 꿈과 인프라 혁신을 웅장하게 그려냈습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/DyAu6LB94wU</video:player_loc>
+      <video:duration>270</video:duration>
+      <video:publication_date>2017-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-251</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/UZ5awK_Uqv0/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>buyKOREA (바이코리아) 글로벌 프로모션 | 제작사 아트판타지아</video:title>
+      <video:description>buyKOREA (바이코리아) 글로벌 프로모션 (KOTRA (대한무역투자진흥공사), 2020년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;200,000 Korean products at your fingertips!&quot; 시공간을 초월하여 전 세계 바이어와 대한민국 우수 상품을 잇는 KOTRA 대표 B2B 전자무역 플랫폼 buyKOREA의 글로벌 영문 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/UZ5awK_Uqv0</video:player_loc>
+      <video:duration>150</video:duration>
+      <video:publication_date>2020-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-311</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/1HKIP3vCjXU/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>AI Sharing Platform (UB Platform) 모션그래픽 | 제작사 아트판타지아</video:title>
+      <video:description>AI Sharing Platform (UB Platform) 모션그래픽 (UB Platform, 2022년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;데이터 공유가 아니라 AI 공유다!&quot; 새로운 패러다임을 여는 사용자 중심 AI 공유 플랫폼 UB플랫폼의 혁신 알고리즘과 인터페이스를 직관적인 모션그래픽으로 표현했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/1HKIP3vCjXU</video:player_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2022-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-245</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/LkL4heH8Tgw/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>삼성 더세로(The Sero)TV &quot;아프리카 4K&quot; | 제작사 아트판타지아</video:title>
+      <video:description>삼성 더세로(The Sero)TV &quot;아프리카 4K&quot; (삼성전자 (SAMSUNG), 2020년) - 공식 제작사 아트판타지아(ArtFantasia). 삼성전자 The Sero TV 글로벌 4K 비주얼 프로모션 &quot;아프리카 편&quot;. &quot;세로로 세상을 표현하다.&quot; 가수 박지윤의 감미로운 음색과 이진헌 작곡의 &quot;Blue Forest&quot; 음악 위에 아프리카 대자연의 경이로움을 4K 시네마틱으로 담아냈습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LkL4heH8Tgw</video:player_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2020-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-161</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/1YO31Rc_NOU/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>E1 컨테이너터미널(Container Terminal) 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>E1 컨테이너터미널(Container Terminal) 홍보영상 (E1 컨테이너터미널 (인천항), 2018년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;컨테이너, 이것은 단순히 철로 만든 상자가 아닙니다. 많은 땀과 노력, 수많은 사연과 대한민국과 지구촌의 빛과 희망을 담고 있습니다.&quot; 인천항을 넘어 세계로 도약하는 E1 컨테이너터미널의 웅장한 여정을 담았습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/1YO31Rc_NOU</video:player_loc>
+      <video:duration>220</video:duration>
+      <video:publication_date>2018-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-292</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/CgMdTcXzsac/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대구시민안전테마파크 공식 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>대구시민안전테마파크 공식 홍보영상 (대구소방안전본부 · 대구시민안전테마파크, 2021년) - 공식 제작사 아트판타지아(ArtFantasia). 각종 사고와 재난 속에서 스스로와 사랑하는 가족, 이웃을 지키는 따뜻한 체험형 안전교육의 산실. 현직 늠름한 소방관분들과 함께하여 안전의 소중함을 생생하게 각인시키는 감동의 안전교육 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/CgMdTcXzsac</video:player_loc>
+      <video:duration>205</video:duration>
+      <video:publication_date>2021-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-319</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/A3i8JGq-SQY/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대구광역시유아교육진흥원 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>대구광역시유아교육진흥원 홍보영상 (대구광역시교육청 · 대구광역시유아교육진흥원, 2023년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;유아의 바른 성장을 생각합니다.&quot; 대구광역시유아교육진흥원의 다채로운 체험 영역과 놀이 중심 교육 환경을 아이들의 해맑은 미소와 함께 따뜻하게 담아냈습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/A3i8JGq-SQY</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2023-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-288</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/k9FXs3-XU6Q/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>신용보증재단중앙회 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>신용보증재단중앙회 홍보영상 (신용보증재단중앙회, 2021년) - 공식 제작사 아트판타지아(ArtFantasia). 대한민국 서민과 소상공인, 자영업자의 든든한 금융 버팀목 신용보증재단중앙회의 보증 제도와 따뜻한 금융 지원의 가치를 전하는 공식 기업 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/k9FXs3-XU6Q</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2021-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-290</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/oXz_IuMkKC4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대구형 공공배달앱 &quot;대구로&quot; 런칭 TVCF | 제작사 아트판타지아</video:title>
+      <video:description>대구형 공공배달앱 &quot;대구로&quot; 런칭 TVCF (대구광역시 · 대구테크노파크 · 인성데이타, 2021년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;착한 수수료 신나는 대구로! 대구 맛집 다 있으니까 즐거운 대구로! 주문은 대구로, 배달은 댁으로!&quot; 지역 소상공인과 상생하는 대구 공공 배달앱 &quot;대구로&quot;의 성공적인 지상파 TVCF 런칭 광고입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/oXz_IuMkKC4</video:player_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2021-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-295</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/XdVxHDg11o8/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>대구창조경제혁신센터 2021Ver 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>대구창조경제혁신센터 2021Ver 홍보영상 (대구창조경제혁신센터, 2021년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;세상에 하찮은 아이디어는 없습니다. 스타트업에서 K-유니콘으로의 스케일업!&quot; 창의적인 창업도시 대구의 성장 엔진이자 청년 창업가들의 든든한 파트너인 대구창조경제혁신센터의 대표 홍보영상입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XdVxHDg11o8</video:player_loc>
+      <video:duration>190</video:duration>
+      <video:publication_date>2021-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-131</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-243</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-281</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/-90pNgSp1gI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>국립낙동강생물자원관 공식 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>국립낙동강생물자원관 공식 홍보영상 (환경부 · 국립낙동강생물자원관, 2021년) - 공식 제작사 아트판타지아(ArtFantasia). 담수생물 다양성의 보전과 생물자원의 미래 가치를 연구하는 국립낙동강생물자원관의 첨단 연구 시설과 전시관을 초고화질 매크로 렌즈와 자연 다큐멘터리 기법으로 완성했습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/-90pNgSp1gI</video:player_loc>
+      <video:duration>200</video:duration>
+      <video:publication_date>2021-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-154</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/LFavy-esLLs/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>솔브릿지(SolBridge) 국제경영대학 글로벌 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>솔브릿지(SolBridge) 국제경영대학 글로벌 홍보영상 (우송학원 · 솔브릿지 국제경영대학, 2018년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;Here at SolBridge, we see students from different nationalities, languages, and cultures studying together as one.&quot; 전 세계 60여 개국 인재들이 모여 글로벌 리더로 성장하는 AACSB 인증 솔브릿지 국제경영대학의 글로벌 필름입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LFavy-esLLs</video:player_loc>
+      <video:duration>210</video:duration>
+      <video:publication_date>2018-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-143</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/AxnHOmNWoBo/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>판교경기문화창조허브 공식 홍보영상 | 제작사 아트판타지아</video:title>
+      <video:description>판교경기문화창조허브 공식 홍보영상 (경기도 · 경기콘텐츠진흥원, 2018년) - 공식 제작사 아트판타지아(ArtFantasia). 아이디어 보유자와 기업을 연결하고 맞춤형 창업 자금과 전문가 네트워크를 지원하는 판교경기문화창조허브. 대한민국 문화콘텐츠 스타트업의 산실인 판교 허브의 입체적인 지원 생태계를 조명합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/AxnHOmNWoBo</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2018-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-276</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/l45HYuhhiM0/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>DONG-A ENG 글로벌 홍보영상 (영어·일본어) | 제작사 아트판타지아</video:title>
+      <video:description>DONG-A ENG 글로벌 홍보영상 (영어·일본어) (동아엔지니어링 · 경기도경제과학진흥원, 2021년) - 공식 제작사 아트판타지아(ArtFantasia). 경기도경제과학진흥원 지원사업으로 제작된 동아엔지니어링(DONG-A ENG)의 해외 시장 진출용 영문/일문 글로벌 기업 홍보영상. 정밀 제조 역량과 기술력을 해외 바이어들에게 신뢰감 있게 브리핑합니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/l45HYuhhiM0</video:player_loc>
+      <video:duration>195</video:duration>
+      <video:publication_date>2021-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-171</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/cUEfbAPJLdg/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>숙성72 브랜드 필름 (교촌F&amp;B) | 제작사 아트판타지아</video:title>
+      <video:description>숙성72 브랜드 필름 (교촌F&amp;B) (교촌 F&amp;B (KYOCHON), 2018년) - 공식 제작사 아트판타지아(ArtFantasia). &quot;자연이 알려준 가장 맛있는 방법, 72시간의 누룩숙성. 숙성이 되면 깊어진다. 맛도 사람도 기다림의 가치를 아는 사람들이 만듭니다.&quot; 대한민국 치킨 명가 교촌F&amp;B의 숙성72 프리미엄 브랜드 필름입니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/cUEfbAPJLdg</video:player_loc>
+      <video:duration>90</video:duration>
+      <video:publication_date>2018-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-187</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-196</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/JFvUifnphUE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>뮤지컬 청춘 &amp; 시간속의 그녀 &amp; ONE FINE DAY TVCF SPOT (제13회 DIMF 공식초청작) | 제작사 아트판타지아</video:title>
+      <video:description>뮤지컬 청춘 &amp; 시간속의 그녀 &amp; ONE FINE DAY TVCF SPOT (제13회 DIMF 공식초청작) (대구국제뮤지컬페스티벌 (DIMF), 2019년) - 공식 제작사 아트판타지아(ArtFantasia). 제13회 대구국제뮤지컬페스티벌(DIMF) 중국·중화권 공식초청작 &apos;뮤지컬 청춘&apos;, &apos;시간속의 그녀&apos;, 대만 뮤지컬 &apos;ONE FINE DAY&apos;의 TVCF SPOT 영상입니다. 감각적인 무대 하이라이트 편집과 역동적인 모션 타이포그래피로 글로벌 명작 뮤지컬의 열정과 감동을 방송 스팟으로 담아냈습니다.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/JFvUifnphUE</video:player_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2019-01-01T00:00:00+09:00</video:publication_date>
+      <video:uploader info="https://artfantasia.co.kr/">아트판타지아 (ArtFantasia)</video:uploader>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://artfantasia.co.kr/video/vid-73</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
