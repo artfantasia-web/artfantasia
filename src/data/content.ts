@@ -441,6 +441,34 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     ]
   },
   {
+    "id": "vid-389",
+    "title": "세종교육사이버안전센터",
+    "client": "세종특별자치시교육청",
+    "category": "corporate",
+    "categoryLabel": "기관 보안관제 홍보",
+    "year": "2026",
+    "thumbnailUrl": "/assets/projects/vid-389.jpg",
+    "badge": "보안 관리 비공개",
+    "role": [
+      "영상 기획",
+      "관제시스템 연출",
+      "모션 인포그래픽",
+      "사운드 디자인"
+    ],
+    "description": "본 영상은 기관의 특수성 상 보안사항에 해당되므로 영상의 전체공개는 하지 않습니다.",
+    "keyHighlights": [
+      "세종교육사이버안전센터 정보보호 및 관제 체계",
+      "교육정보시스템·학교 전산망 사이버 위협 대응",
+      "기관 보안 규정에 따른 비공개 관리 영상"
+    ],
+    "stillColors": [
+      "#7f1d1d",
+      "#1e293b",
+      "#0f172a",
+      "#09090b"
+    ]
+  },
+  {
     "id": "vid-383",
     "artfantasiaPostId": "383",
     "title": "USG공유대학 2.0 홍보영상",
