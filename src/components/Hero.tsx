@@ -520,7 +520,7 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Sophisticated Text-Centric Core Philosophy Quote */}
           <div className="my-10 sm:my-14 max-w-4xl mx-auto text-center px-4 select-none">
             <p className="font-['Noto_Sans_KR',sans-serif] text-xl sm:text-2xl md:text-3xl lg:text-[34px] font-black text-white tracking-tight leading-snug sm:leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-              “최고의 브랜드는 바로 <span className="text-amber-300 font-black">너희 이야기</span>”
+              “최고의 브랜드는 바로 <span className="text-amber-300 font-black">당신의 이야기</span>”
             </p>
             <p className="text-xs sm:text-sm md:text-base text-zinc-400 leading-normal mt-2.5 max-w-2xl mx-auto font-normal font-['Noto_Sans_KR',sans-serif]">
               진정성 있는 스토리텔링과 타협 없는 오디오·비주얼 크래프트맨십으로
