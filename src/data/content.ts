@@ -5,8 +5,8 @@ export const COMPANY_INFO = {
   brandNameEn: 'ArtFantasia',
   nameKo: '아트판타지아',
   nameEn: 'ArtFantasia',
-  title: '아트판타지아 | ArtFantasia - 홍보영상 · 광고영상 · AI영상제작 · 미디어파사드 · 음악라디오 · 종합마케팅',
-  businessDescription: '당신의 영상과 음악은 특별해야 합니다 - 광고영상, AI영상, 공공기관·기업·교육기관 홍보영상, 여성기업 영상제작사, 미디어파사드, 음악·라디오제작사, 데이터 기반 마케팅',
+  title: '아트판타지아(ArtFantasia) | 당신의 영상과 음악은 특별해야 합니다',
+  businessDescription: 'TVC, A클래스 홍보영상, AI영상, 광고영상, 공공기관·기업·교육기관 홍보영상, 여성기업 영상제작사, 음악·라디오제작사, 데이터 기반 마케팅',
   maritimeExpertise: {
     title: '해양·조선·바다 특화 영상제작 기술',
     summary: '선박 시운전, 대형 조선소 중공업 공정, 해양플랜트, 해양환경, 해상 드론 및 특수촬영 특화 역량',

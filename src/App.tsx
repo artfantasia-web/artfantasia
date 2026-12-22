@@ -101,8 +101,8 @@ const getVideoIdFromUrl = (): string | null => {
 
 const PAGE_SEO_MAP: Record<NavCategory, { title: string; desc: string; path: string; image: string }> = {
   home: {
-    title: '아트판타지아 | ArtFantasia - 홍보영상 · 광고영상 · AI영상제작 · 미디어파사드 · 음악라디오 · 종합마케팅',
-    desc: '당신의 영상과 음악은 특별해야 합니다 - 광고영상, AI영상, 공공기관·기업·교육기관 홍보영상, 여성기업 영상제작사, 미디어파사드, 음악·라디오제작사, 데이터 기반 마케팅',
+    title: '아트판타지아(ArtFantasia) | 당신의 영상과 음악은 특별해야 합니다',
+    desc: 'TVC, A클래스 홍보영상, AI영상, 광고영상, 공공기관·기업·교육기관 홍보영상, 여성기업 영상제작사, 음악·라디오제작사, 데이터 기반 마케팅',
     path: '/',
     image: 'https://artfantasia.co.kr/og-main.jpg',
   },
