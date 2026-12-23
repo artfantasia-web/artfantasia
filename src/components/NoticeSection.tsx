@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNotices } from '../context/NoticeContext';
 import { NoticeItem } from '../types';
-import { Pin, Search, Calendar, Share2, Check, ArrowLeft, Youtube, Plus, Edit2, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Pin, Search, Calendar, Share2, Check, ArrowLeft, Youtube, Plus, Edit2, Loader2, AlertCircle, RefreshCw, EyeOff } from 'lucide-react';
 import { StandardSectionHeader } from './StandardSectionHeader';
 import { YouTubeEmbed, attachYoutubeDisableCaptions } from './YouTubeEmbed';
 import { formatNoticeContent, extractEmbeddedYoutubeIds, extractYoutubeVideoId } from '../utils/formatNotice';
@@ -156,7 +156,13 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
     };
   }, [activeNoticeId, listMatch, fetchNoticeById]);
 
-  const activeNotice = activeNoticeId ? listMatch || directNotice : null;
+  const visibleNotices = useMemo(
+    () => (isAdmin ? notices : notices.filter((n) => !n.hidden)),
+    [notices, isAdmin]
+  );
+
+  const rawActiveNotice = activeNoticeId ? listMatch || directNotice : null;
+  const activeNotice = rawActiveNotice && (isAdmin || !rawActiveNotice.hidden) ? rawActiveNotice : null;
 
   // Dynamically update document.title, description, og:title, og:description, og:url on detail view
   // and normalize non-padded direct paths (e.g., /notice/1 -> /notice/0001)
@@ -187,7 +193,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
     };
   }, [activeNotice]);
 
-  const filteredNotices = notices.filter((item) => {
+  const filteredNotices = visibleNotices.filter((item) => {
     const itemCat = item.category === '정보' ? '정보' : '소식';
     const matchesCategory = selectedCategory === 'all' || itemCat === selectedCategory;
     const matchesSearch =
@@ -324,7 +330,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                     : 'bg-zinc-800 text-zinc-400'
                 }`}
               >
-                {notices.length}
+                {visibleNotices.length}
               </span>
             </button>
 
@@ -353,7 +359,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                     : 'bg-zinc-800 text-zinc-400'
                 }`}
               >
-                {notices.filter((n) => n.category !== '정보').length}
+                {visibleNotices.filter((n) => n.category !== '정보').length}
               </span>
             </button>
 
@@ -382,7 +388,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                     : 'bg-zinc-800 text-zinc-400'
                 }`}
               >
-                {notices.filter((n) => n.category === '정보').length}
+                {visibleNotices.filter((n) => n.category === '정보').length}
               </span>
             </button>
 
@@ -486,6 +492,11 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                     {activeNotice.pinned && (
                       <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-400 text-zinc-950 flex items-center gap-1">
                         <Pin className="w-3 h-3 rotate-45" /> 상단 고정
+                      </span>
+                    )}
+                    {activeNotice.hidden && (
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1">
+                        <EyeOff className="w-3 h-3" /> 숨김 (관리자만 열람)
                       </span>
                     )}
                   </div>
@@ -632,7 +643,9 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                       <div
                         key={item.id}
                         onClick={() => handleOpenNotice(item)}
-                        className="group cursor-pointer px-4 py-3 sm:px-6 sm:py-3.5 flex items-center gap-4 sm:gap-6 bg-[#f1f1f4] hover:bg-[#e7e7ec] transition-colors"
+                        className={`group cursor-pointer px-4 py-3 sm:px-6 sm:py-3.5 flex items-center gap-4 sm:gap-6 bg-[#f1f1f4] hover:bg-[#e7e7ec] transition-colors ${
+                          item.hidden ? 'opacity-70' : ''
+                        }`}
                       >
                         {/* Left Side: Representative Image Thumbnail */}
                         {thumbnail && (
@@ -659,6 +672,12 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                               <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold flex items-center gap-1 shrink-0">
                                 <Pin className="w-2.5 h-2.5 rotate-45" />
                                 <span>고정</span>
+                              </span>
+                            )}
+                            {item.hidden && (
+                              <span className="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 text-[10px] font-bold flex items-center gap-1 shrink-0">
+                                <EyeOff className="w-2.5 h-2.5" />
+                                <span>숨김</span>
                               </span>
                             )}
                             <span

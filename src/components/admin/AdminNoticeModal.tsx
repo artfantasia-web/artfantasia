@@ -60,6 +60,7 @@ import {
   LayoutGrid,
   SlidersHorizontal,
   ArrowRight,
+  Save,
 } from 'lucide-react';
 
 type EditorMode = 'compose' | 'html';
@@ -431,7 +432,7 @@ export const AdminNoticeModal: React.FC = () => {
   // Dashboard mode: 'list' | 'editor'
   const [viewMode, setViewMode] = useState<'list' | 'editor'>('list');
   const [listSearch, setListSearch] = useState('');
-  const [listCategory, setListCategory] = useState<'all' | '소식' | '정보'>('all');
+  const [listCategory, setListCategory] = useState<'all' | '소식' | '정보' | 'hidden'>('all');
 
   // Blogger Editor view state: Compose ('compose') vs HTML ('html') + Preview overlay
   const [editorMode, setEditorMode] = useState<EditorMode>('compose');
@@ -469,10 +470,14 @@ export const AdminNoticeModal: React.FC = () => {
   const [formCategory, setFormCategory] = useState<NoticeCategory>('소식');
   const [formDate, setFormDate] = useState('');
   const [formPinned, setFormPinned] = useState(false);
+  const [formHidden, setFormHidden] = useState(false);
   const [formHtmlContent, setFormHtmlContent] = useState('');
   const [composeSeedVersion, setComposeSeedVersion] = useState(0);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isMidSaving, setIsMidSaving] = useState(false);
+  const [midSaveMessage, setMidSaveMessage] = useState<string | null>(null);
+  const [togglingHiddenId, setTogglingHiddenId] = useState<string | null>(null);
   const [formError, setFormError] = useState('');
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -515,6 +520,8 @@ export const AdminNoticeModal: React.FC = () => {
   const slotUploadTargetIdxRef = useRef<number>(0);
   const selectedImgElRef = useRef<HTMLImageElement | null>(null);
   const appendGridTargetElRef = useRef<HTMLElement | null>(null);
+  const skipNextSeedIdRef = useRef<string | null>(null);
+  const handleMidSaveRef = useRef<() => void>(() => {});
 
   const getTodayFormatted = () => {
     const today = new Date();
@@ -529,8 +536,10 @@ export const AdminNoticeModal: React.FC = () => {
     setFormCategory('소식');
     setFormDate(getTodayFormatted());
     setFormPinned(false);
+    setFormHidden(false);
     setFormHtmlContent('');
     setSaveSuccess(false);
+    setMidSaveMessage(null);
     setFormError('');
     setShowPreview(false);
     setEditorMode('compose');
@@ -548,6 +557,12 @@ export const AdminNoticeModal: React.FC = () => {
     if (!isAdminModalOpen) return;
 
     if (editingNotice) {
+      // If editingNotice was just promoted by in-place mid-save, preserve editor DOM & cursor
+      if (skipNextSeedIdRef.current === editingNotice.id) {
+        skipNextSeedIdRef.current = null;
+        return;
+      }
+
       let initialHtml = noticeParagraphsToHtml(editingNotice.content || []);
       // Migrate legacy single featured youtubeId into inline body embed if not already in content
       if (editingNotice.youtubeId && !initialHtml.includes(editingNotice.youtubeId)) {
@@ -560,8 +575,10 @@ export const AdminNoticeModal: React.FC = () => {
       setFormCategory(editingNotice.category === '정보' ? '정보' : '소식');
       setFormDate(editingNotice.date || getTodayFormatted());
       setFormPinned(!!editingNotice.pinned);
+      setFormHidden(!!editingNotice.hidden);
       setFormHtmlContent(initialHtml);
       setSaveSuccess(false);
+      setMidSaveMessage(null);
       setFormError('');
       setShowPreview(false);
       setEditorMode('compose');
@@ -592,6 +609,19 @@ export const AdminNoticeModal: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  // Keyboard shortcut Ctrl+S / Cmd+S inside editor triggers mid-write save
+  useEffect(() => {
+    if (!isAdminModalOpen || !isAdmin || viewMode !== 'editor') return;
+    const onSaveShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        handleMidSaveRef.current();
+      }
+    };
+    window.addEventListener('keydown', onSaveShortcut);
+    return () => window.removeEventListener('keydown', onSaveShortcut);
+  }, [isAdminModalOpen, isAdmin, viewMode]);
 
   const saveSelection = useCallback(() => {
     const sel = window.getSelection();
@@ -1381,10 +1411,75 @@ export const AdminNoticeModal: React.FC = () => {
     }
   };
 
+  // Mid-Write Draft Save (Saves to DB immediately without leaving the editor; supports Ctrl/Cmd+S)
+  const handleMidSave = async () => {
+    if (isMidSaving || isSubmitting) return;
+
+    const latestHtml =
+      editorMode === 'compose' && editorRef.current
+        ? editorRef.current.innerHTML
+        : formHtmlContent;
+
+    const safeTitle = formTitle.trim() || '(제목 없음 - 임시저장)';
+    const cleanedHtml = latestHtml.trim();
+
+    if (!formTitle.trim()) {
+      setFormTitle(safeTitle);
+    }
+    setFormHtmlContent(latestHtml);
+    setFormError('');
+    setSaveSuccess(false);
+    setIsMidSaving(true);
+
+    // Brand-new posts mid-saved before publishing default to hidden (비공개) so visitors don't see unfinished drafts
+    const targetHidden = editingNotice ? formHidden : true;
+
+    const noticePayload = {
+      title: safeTitle,
+      category: formCategory,
+      date: formDate.trim() || getTodayFormatted(),
+      pinned: formPinned,
+      hidden: targetHidden,
+      youtubeId: undefined,
+      content: [cleanedHtml || '<p><br></p>'],
+      author: '아트판타지아 관리자',
+    };
+
+    try {
+      const result = editingNotice
+        ? await updateNotice(editingNotice.id, noticePayload)
+        : await addNotice(noticePayload);
+
+      if (!result.success) {
+        setFormError(result.error || '중간 저장 중 오류가 발생했습니다.');
+        return;
+      }
+
+      if (!editingNotice && result.data) {
+        skipNextSeedIdRef.current = result.data.id;
+        setFormHidden(targetHidden);
+        setEditingNotice(result.data);
+      }
+
+      const now = new Date();
+      const timeText = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      setMidSaveMessage(
+        targetHidden
+          ? `중간 저장 완료 · ${timeText} (숨김 상태로 안전하게 보관됨)`
+          : `중간 저장 완료 · ${timeText}`
+      );
+    } finally {
+      setIsMidSaving(false);
+    }
+  };
+
+  // Keep Ctrl+S / Cmd+S shortcut synced with latest handleMidSave closure
+  handleMidSaveRef.current = handleMidSave;
+
   // Save Notice Submit (Publish / Update)
   const handleSaveNotice = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isMidSaving) return;
     if (!formTitle.trim()) {
       setFormError('게시물 제목을 입력해주세요.');
       return;
@@ -1408,6 +1503,7 @@ export const AdminNoticeModal: React.FC = () => {
 
     setFormError('');
     setSaveSuccess(false);
+    setMidSaveMessage(null);
     setIsSubmitting(true);
 
     const cleanedHtml = latestHtml.trim();
@@ -1416,6 +1512,7 @@ export const AdminNoticeModal: React.FC = () => {
       category: formCategory,
       date: formDate.trim() || getTodayFormatted(),
       pinned: formPinned,
+      hidden: formHidden,
       youtubeId: undefined,
       content: [cleanedHtml || '내용이 없습니다.'],
       author: '아트판타지아 관리자',
@@ -1443,6 +1540,17 @@ export const AdminNoticeModal: React.FC = () => {
     }
   };
 
+  // Quick 1-click Hide / Unhide toggle from admin list
+  const handleToggleListHidden = async (id: string, currentlyHidden: boolean) => {
+    if (togglingHiddenId) return;
+    setTogglingHiddenId(id);
+    try {
+      await updateNotice(id, { hidden: !currentlyHidden });
+    } finally {
+      setTogglingHiddenId(null);
+    }
+  };
+
   const handleDeleteNotice = (id: string, title: string) => {
     setDeleteError('');
     setDeleteTarget({ id, title });
@@ -1464,9 +1572,16 @@ export const AdminNoticeModal: React.FC = () => {
     }
   };
 
+  const hiddenCount = notices.filter((n) => n.hidden).length;
+
   const filteredAdminNotices = notices.filter((item) => {
     const itemCat = item.category === '정보' ? '정보' : '소식';
-    const matchCat = listCategory === 'all' || itemCat === listCategory;
+    const matchCat =
+      listCategory === 'all'
+        ? true
+        : listCategory === 'hidden'
+          ? Boolean(item.hidden)
+          : itemCat === listCategory;
     const matchQ =
       !listSearch.trim() ||
       item.title.toLowerCase().includes(listSearch.toLowerCase()) ||
@@ -1529,7 +1644,22 @@ export const AdminNoticeModal: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
+                {/* Quick Visibility Toggle (공개 / 숨김) */}
+                <button
+                  type="button"
+                  onClick={() => setFormHidden((v) => !v)}
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
+                    formHidden
+                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 hover:bg-rose-500/30'
+                      : 'bg-zinc-900 hover:bg-zinc-800 text-emerald-300 border-zinc-700'
+                  }`}
+                  title={formHidden ? '현재 숨김(비공개) 상태 · 클릭하여 공개로 전환' : '현재 공개 상태 · 클릭하여 숨김(비공개)으로 전환'}
+                >
+                  {formHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  <span>{formHidden ? '숨김 중' : '공개'}</span>
+                </button>
+
                 {/* Blogger Preview toggle button */}
                 <button
                   type="button"
@@ -1539,30 +1669,54 @@ export const AdminNoticeModal: React.FC = () => {
                     }
                     setShowPreview((v) => !v);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
                     showPreview
                       ? 'bg-zinc-100 text-zinc-950 border-white'
                       : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border-zinc-700'
                   }`}
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  <span>{showPreview ? '에디터로 돌아가기' : '미리보기'}</span>
+                  <span className="hidden sm:inline">{showPreview ? '에디터로 돌아가기' : '미리보기'}</span>
+                </button>
+
+                {/* Mid-Write Draft Save Button (Stay in Editor) */}
+                <button
+                  type="button"
+                  disabled={isMidSaving || isSubmitting}
+                  onClick={() => handleMidSave()}
+                  className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-100 hover:text-amber-300 border border-zinc-600 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  title="작성 중인 글을 닫지 않고 중간 저장합니다 (단축키: Ctrl+S)"
+                >
+                  {isMidSaving ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                  ) : (
+                    <Save className="w-3.5 h-3.5 text-amber-400" />
+                  )}
+                  <span>{isMidSaving ? '저장 중...' : '중간 저장'}</span>
                 </button>
 
                 {/* Blogger Publish / Update button */}
                 <button
                   type="button"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || isMidSaving}
                   onClick={() => handleSaveNotice()}
-                  className="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 text-xs font-extrabold transition-all shadow-md shadow-amber-400/20 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 sm:px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 text-xs font-extrabold transition-all shadow-md shadow-amber-400/20 flex items-center gap-1.5 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : formHidden ? (
+                    <EyeOff className="w-3.5 h-3.5" />
                   ) : (
                     <Send className="w-3.5 h-3.5" />
                   )}
                   <span>
-                    {isSubmitting ? '저장 중...' : editingNotice ? '업데이트' : '게시'}
+                    {isSubmitting
+                      ? '저장 중...'
+                      : formHidden
+                        ? '숨김 저장'
+                        : editingNotice
+                          ? '업데이트'
+                          : '게시'}
                   </span>
                 </button>
 
@@ -1730,19 +1884,28 @@ export const AdminNoticeModal: React.FC = () => {
                     {notices.length}개
                   </span>
 
-                  <div className="flex items-center gap-1 ml-1">
-                    {(['all', '소식', '정보'] as const).map((cat) => (
+                  <div className="flex items-center gap-1 ml-1 flex-wrap">
+                    {(['all', '소식', '정보', 'hidden'] as const).map((cat) => (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setListCategory(cat)}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1 ${
                           listCategory === cat
-                            ? 'bg-zinc-200 text-zinc-950'
+                            ? cat === 'hidden'
+                              ? 'bg-rose-500 text-white'
+                              : 'bg-zinc-200 text-zinc-950'
                             : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                         }`}
                       >
-                        {cat === 'all' ? '전체' : cat}
+                        {cat === 'hidden' && <EyeOff className="w-3 h-3" />}
+                        <span>
+                          {cat === 'all'
+                            ? '전체'
+                            : cat === 'hidden'
+                              ? `숨김${hiddenCount > 0 ? ` (${hiddenCount})` : ''}`
+                              : cat}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -1803,7 +1966,9 @@ export const AdminNoticeModal: React.FC = () => {
                         setEditingNotice(item);
                         setViewMode('editor');
                       }}
-                      className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-zinc-800/35 transition-colors cursor-pointer"
+                      className={`p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-zinc-800/35 transition-colors cursor-pointer ${
+                        item.hidden ? 'bg-rose-950/15' : ''
+                      }`}
                     >
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -1813,6 +1978,11 @@ export const AdminNoticeModal: React.FC = () => {
                           {item.pinned && (
                             <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-bold flex items-center gap-1 border border-amber-400/30">
                               <Pin className="w-2.5 h-2.5 rotate-45" /> 상단고정
+                            </span>
+                          )}
+                          {item.hidden && (
+                            <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold flex items-center gap-1 border border-rose-500/40">
+                              <EyeOff className="w-2.5 h-2.5" /> 숨김
                             </span>
                           )}
                           <span
@@ -1830,7 +2000,7 @@ export const AdminNoticeModal: React.FC = () => {
                           </span>
                         </div>
 
-                        <h5 className="text-sm font-semibold text-white truncate">
+                        <h5 className={`text-sm font-semibold truncate ${item.hidden ? 'text-zinc-400' : 'text-white'}`}>
                           {item.title}
                         </h5>
                       </div>
@@ -1840,6 +2010,26 @@ export const AdminNoticeModal: React.FC = () => {
                         className="flex items-center gap-1.5 self-end sm:self-center shrink-0"
                         onClick={(e) => e.stopPropagation()}
                       >
+                        <button
+                          type="button"
+                          disabled={togglingHiddenId === item.id}
+                          onClick={() => handleToggleListHidden(item.id, Boolean(item.hidden))}
+                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1 border cursor-pointer disabled:opacity-50 ${
+                            item.hidden
+                              ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
+                              : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-rose-300 border-zinc-800'
+                          }`}
+                          title={item.hidden ? '공개로 전환' : '숨김(비공개)으로 전환'}
+                        >
+                          {togglingHiddenId === item.id ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : item.hidden ? (
+                            <Eye className="w-3.5 h-3.5" />
+                          ) : (
+                            <EyeOff className="w-3.5 h-3.5" />
+                          )}
+                          <span>{item.hidden ? '공개' : '숨김'}</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => {
@@ -1869,12 +2059,28 @@ export const AdminNoticeModal: React.FC = () => {
             /* Mode B: Google Blogger Post Editor Clone */
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
               {/* Status Banners */}
-              {(saveSuccess || formError) && (
+              {(saveSuccess || midSaveMessage || formError) && (
                 <div className="px-4 sm:px-6 pt-3 shrink-0 space-y-2">
                   {saveSuccess && (
                     <div className="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
                       <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>게시글이 성공적으로 저장되었습니다!</span>
+                    </div>
+                  )}
+                  {midSaveMessage && !saveSuccess && (
+                    <div className="p-2.5 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-200 text-xs flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Save className="w-4 h-4 text-sky-400 shrink-0" />
+                        <span>{midSaveMessage}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setMidSaveMessage(null)}
+                        className="text-sky-300/70 hover:text-white cursor-pointer"
+                        title="알림 닫기"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   )}
                   {formError && (
@@ -2448,6 +2654,11 @@ export const AdminNoticeModal: React.FC = () => {
                               <Pin className="w-3 h-3 rotate-45" /> 상단 고정
                             </span>
                           )}
+                          {formHidden && (
+                            <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1">
+                              <EyeOff className="w-3 h-3" /> 숨김 (비공개)
+                            </span>
+                          )}
                         </div>
                         <span className="text-xs font-mono text-zinc-400">{formDate}</span>
                       </div>
@@ -3001,17 +3212,37 @@ export const AdminNoticeModal: React.FC = () => {
                       </button>
 
                       {openSettingSections.options && (
-                        <label className="mt-2.5 flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition-colors">
-                          <input
-                            type="checkbox"
-                            checked={formPinned}
-                            onChange={(e) => setFormPinned(e.target.checked)}
-                            className="w-4 h-4 rounded accent-amber-400"
-                          />
-                          <span className="text-xs font-semibold text-zinc-200">
-                            상단 고정 (중요 공지)
-                          </span>
-                        </label>
+                        <div className="mt-2.5 space-y-2">
+                          <label className="flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition-colors">
+                            <input
+                              type="checkbox"
+                              checked={formPinned}
+                              onChange={(e) => setFormPinned(e.target.checked)}
+                              className="w-4 h-4 rounded accent-amber-400"
+                            />
+                            <span className="text-xs font-semibold text-zinc-200">
+                              상단 고정 (중요 공지)
+                            </span>
+                          </label>
+
+                          <label className="flex items-start gap-2 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition-colors">
+                            <input
+                              type="checkbox"
+                              checked={formHidden}
+                              onChange={(e) => setFormHidden(e.target.checked)}
+                              className="w-4 h-4 mt-0.5 rounded accent-rose-500"
+                            />
+                            <div className="space-y-0.5">
+                              <span className="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+                                <EyeOff className="w-3.5 h-3.5 text-rose-400" />
+                                <span>게시물 숨김 (비공개)</span>
+                              </span>
+                              <p className="text-[10.5px] text-zinc-500 leading-snug">
+                                체크 시 방문자에게 노출되지 않고 관리자만 확인할 수 있습니다.
+                              </p>
+                            </div>
+                          </label>
+                        </div>
                       )}
                     </div>
                   </aside>

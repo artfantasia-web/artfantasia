@@ -35,6 +35,7 @@ interface EmbeddedNoticeMeta {
   category?: string;
   youtubeId?: string;
   date?: string;
+  hidden?: boolean;
 }
 
 function formatCreatedAtDate(isoString?: string | null): string {
@@ -70,7 +71,7 @@ function extractYoutubeId(raw?: string): string | undefined {
 
 function serializeNoticeContent(
   paragraphs: string[],
-  meta: { category?: string; youtubeId?: string; date?: string }
+  meta: { category?: string; youtubeId?: string; date?: string; hidden?: boolean }
 ): string {
   const body = paragraphs
     .map((p) => p.trim())
@@ -87,6 +88,9 @@ function serializeNoticeContent(
   }
   if (meta.date && meta.date.trim()) {
     metaPayload.date = meta.date.trim();
+  }
+  if (meta.hidden) {
+    metaPayload.hidden = true;
   }
 
   if (Object.keys(metaPayload).length === 0) {
@@ -132,6 +136,7 @@ function mapRowToNoticeItem(row: NoticeRow, sessionViewBonus: number = 0): Notic
     date: meta.date || formatCreatedAtDate(row.created_at),
     views: sessionViewBonus,
     pinned: Boolean(row.is_pinned),
+    hidden: Boolean(meta.hidden),
     content: paragraphs.length > 0 ? paragraphs : [cleanBody.trim() || ''],
     author: '아트판타지아 관리자',
     youtubeId: meta.youtubeId || undefined,
@@ -276,6 +281,7 @@ export const NoticeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       category: item.category,
       youtubeId: item.youtubeId,
       date: item.date,
+      hidden: Boolean(item.hidden),
     });
 
     try {
@@ -339,11 +345,14 @@ export const NoticeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const mergedDate = updated.date !== undefined ? updated.date : existing?.date;
     const mergedPinned =
       updated.pinned !== undefined ? Boolean(updated.pinned) : Boolean(existing?.pinned);
+    const mergedHidden =
+      updated.hidden !== undefined ? Boolean(updated.hidden) : Boolean(existing?.hidden);
 
     const serializedContent = serializeNoticeContent(mergedContent, {
       category: mergedCategory,
       youtubeId: mergedYoutubeId,
       date: mergedDate,
+      hidden: mergedHidden,
     });
 
     try {

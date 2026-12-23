@@ -72,6 +72,7 @@ export interface NoticeItem {
   date: string;
   views: number;
   pinned?: boolean;
+  hidden?: boolean;
   content: string[];
   author: string;
   images?: string[];
