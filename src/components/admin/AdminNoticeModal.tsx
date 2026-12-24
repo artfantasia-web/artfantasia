@@ -1904,7 +1904,9 @@ export const AdminNoticeModal: React.FC = () => {
                             ? '전체'
                             : cat === 'hidden'
                               ? `숨김${hiddenCount > 0 ? ` (${hiddenCount})` : ''}`
-                              : cat}
+                              : cat === '정보'
+                                ? '광고소식'
+                                : '제작소식'}
                         </span>
                       </button>
                     ))}
@@ -1992,7 +1994,7 @@ export const AdminNoticeModal: React.FC = () => {
                                 : 'bg-amber-400/15 text-amber-300 border border-amber-400/30'
                             }`}
                           >
-                            {item.category === '정보' ? '정보' : '소식'}
+                            {item.category === '정보' ? '광고소식' : '제작소식'}
                           </span>
                           <span className="text-xs text-zinc-500 font-mono flex items-center gap-1">
                             <Calendar className="w-3 h-3 text-zinc-600" />
@@ -2647,7 +2649,7 @@ export const AdminNoticeModal: React.FC = () => {
                                 : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                             }`}
                           >
-                            {formCategory}
+                            {formCategory === '정보' ? '광고소식' : '제작소식'}
                           </span>
                           {formPinned && (
                             <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-400 text-zinc-950 flex items-center gap-1">
@@ -3014,7 +3016,7 @@ export const AdminNoticeModal: React.FC = () => {
                                 : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
                             }`}
                           >
-                            소식
+                            제작소식
                           </button>
                           <button
                             type="button"
@@ -3025,7 +3027,7 @@ export const AdminNoticeModal: React.FC = () => {
                                 : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
                             }`}
                           >
-                            정보
+                            광고소식
                           </button>
                         </div>
                       )}

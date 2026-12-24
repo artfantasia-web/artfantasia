@@ -351,7 +351,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                   selectedCategory === '소식' && !activeNotice ? 'bg-zinc-950' : 'bg-amber-400'
                 }`}
               />
-              <span>소식</span>
+              <span>제작소식</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
                   selectedCategory === '소식' && !activeNotice
@@ -380,7 +380,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                   selectedCategory === '정보' && !activeNotice ? 'bg-zinc-950' : 'bg-sky-400'
                 }`}
               />
-              <span>정보</span>
+              <span>광고소식</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
                   selectedCategory === '정보' && !activeNotice
@@ -424,7 +424,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
             <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="소식 및 정보 검색..."
+              placeholder="제작소식 및 광고소식 검색..."
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -487,7 +487,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                           : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                       }`}
                     >
-                      {activeNotice.category === '정보' ? '정보' : '소식'}
+                      {activeNotice.category === '정보' ? '광고소식' : '제작소식'}
                     </span>
                     {activeNotice.pinned && (
                       <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-400 text-zinc-950 flex items-center gap-1">
@@ -687,7 +687,7 @@ export const NoticeSection: React.FC<NoticeSectionProps> = ({
                                   : 'bg-amber-100 text-amber-800 border-amber-200'
                               }`}
                             >
-                              {item.category === '정보' ? '정보' : '소식'}
+                              {item.category === '정보' ? '광고소식' : '제작소식'}
                             </span>
                             {isAdmin && (
                               <button
